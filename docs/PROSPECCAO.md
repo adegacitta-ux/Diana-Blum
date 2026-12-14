@@ -2,11 +2,47 @@
 
 Contatos comerciais feitos pelo Ronan como empresário artístico, com resultado e próximo passo. Registrar sempre, mesmo quando o retorno for negativo.
 
-## 14/12/2026 — Rafa Stuart
-- Canal: WhatsApp Business, resposta às 12h01.
-- Resultado: agenda da casa já comprometida com músicos fixos; agradeceu o contato e desejou sucesso.
-- Leitura: retorno negativo por agenda fechada, sem objeção ao trabalho da Diana. Porta aberta para data avulsa, substituição ou evento especial.
+## 14/12/2026 — Quintalzinho Bar / Rafa Stuart (registro unificado)
+- Identificação: Quintalzinho Bar, Piracicaba (@quintalzinho.oficial), é o mesmo contato já registrado como “Rafa Stuart”; manter um único registro, sem duplicar a casa ou a pessoa.
+- Primeiro contato/abordagem: mensagem enviada pelo WhatsApp Business entre 10h46 e 10h47.
+- Resposta: às 12h01, Rafa informou que a agenda da casa já está comprometida com músicos fixos; agradeceu o contato e desejou sucesso.
+- Resultado: retorno negativo por agenda fechada, sem objeção declarada ao trabalho da Diana. Porta aberta para data avulsa, substituição ou evento especial.
 - Próximo passo: resposta curta de agradecimento pronta para o Ronan enviar, deixando a porta aberta. Não insistir em agenda fixa; retomar só em oportunidade pontual.
+
+
+## Registro de atividades — 14/12/2026
+
+### Follow-ups realizados por volta de 9h55
+Canal: WhatsApp Business. Todos os contatos abaixo já haviam sido abordados em 14/09/2026 e não tinham respondido; em 14/12 foi feita retomada. Não há resposta registrada nesta atualização.
+
+**Limeira**
+- Nostra Casa Ristorante
+- Bar São João
+- Pinho's Bistrô
+- Carro Véio GastroBar
+
+**São Paulo**
+- Petit Petit Bistrô
+- Miya Wine Bar
+- Wine Bar (Consolação)
+- Billy Rooftop
+- Número (11) 2339-7021 — provável Santa Augusta; identificação ainda precisa ser confirmada.
+
+### Mensagem de apresentação — Nosso Quintal (Limeira)
+- Mensagem de apresentação enviada em 14/12 pelo WhatsApp Business.
+- O primeiro contato não aparecia no histórico consultado; para o fechamento diário, foi contabilizado como novo contato, conforme informação do Ronan.
+- Não registrar resposta ou resultado sem evidência posterior.
+
+### Novos contatos entre 10h46 e 10h47
+- Quintalzinho Bar / Rafa Stuart, Piracicaba — unificado ao registro já existente acima; não criar duplicata.
+- Canto Wine Bar, Campinas — abordado; programação de música ao vivo não estava confirmada antes do contato. **Exceção ao filtro de prospecção**; pendência: confirmar programação.
+- Colheita Wine Bar, Campinas — abordado; programação de música ao vivo não estava confirmada antes do contato. **Exceção ao filtro de prospecção**; pendência: confirmar programação.
+
+### Fechamento quantitativo de 14/12
+- Novos contatos: **4** (3 do bloco 10h46–10h47, incluindo Quintalzinho/Rafa como um único registro, mais Nosso Quintal).
+- Follow-ups: **9**.
+- Propostas enviadas: **0**.
+- Quintalzinho Bar e Rafa Stuart representam um único contato/registro, não dois.
 
 ## Casas de Limeira com música ao vivo — alvos levantados em 14/12/2026
 Levantamento por posts públicos recentes de música ao vivo em Limeira. Confirmar programação e contato antes de abordar; não abordar o Città.
