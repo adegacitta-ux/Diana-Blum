@@ -65,3 +65,9 @@ Fora ou sem confirmação:
 
 ## Estratégia de entrada — pocket show gratuito (decisão do Ronan em 14/12/2026)
 Como a Diana é iniciante, oferecer um pocket show gratuito em dia alternativo, como quarta-feira, para a casa conhecer o trabalho ao vivo. Formato curto, uma única vez por casa, com objetivo de virar data paga: primeira apresentação paga R$ 250 e cachê padrão R$ 300.
+
+## Mensagem de abordagem — pocket show
+Adaptar o dia e o clima para cada casa antes de enviar.
+> Olá, tudo bem? Sou Ronan Citta, empresário da cantora Diana Blum, de Limeira. Ela faz MPB, Pop, Jazz e Rock Acústico em voz e violão, no clima das quartas de vocês. Como ela está começando, queria propor um pocket show gratuito numa quarta, curto, só pra vocês conhecerem o trabalho ao vivo, sem compromisso. Se gostarem, a gente conversa sobre datas. Posso te mandar o material dela?
+Material para anexar: kit do contratante em PDF e link do EPK.
+Casas confirmadas para começar: Stout Burger Limeira, O Escritório Chopp Bar, Spot Urbano, On The Beach Espetaria, Américo Bar, Butiquim Salve Jorge e Choperia Estância.
