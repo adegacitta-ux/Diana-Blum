@@ -88,3 +88,15 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - Não exponha dados pessoais ou financeiros sensíveis em páginas públicas, logs ou documentação.
 - Se uma decisão importante não estiver documentada, houver conflito entre documentação e código, ou faltar confirmação de regra de negócio, pergunte antes de assumir.
 - Ao concluir tarefas, atualize [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md) e este arquivo com decisões, commits, testes e pendências.
+
+
+## Acompanhamento contínuo da parceria
+
+- Leia `docs/ANALISE-E-EVOLUCAO.md` e `docs/PLANO-PARA-RESOLVER.md` antes de avaliar ou atualizar o trabalho de Ronan e Diana.
+- Registrar no GitHub decisões, combinados, entregas, impedimentos, renegociações, resultados e revisões relevantes.
+- Distinguir fatos observados, relatos de uma pessoa, hipóteses e informações ainda desconhecidas.
+- Avaliar cada um conforme suas responsabilidades; não comparar volume bruto de tarefas.
+- Não inferir falta de compromisso, intenção ou interesse sem evidências e sem ouvir os dois lados.
+- Atualizar a linha semanal com evidências; se não houver informação, usar “sem dados”.
+- Manter a revisão semanal e a revisão mensal documentadas.
+- Não transformar o acompanhamento em vigilância ou exposição de assuntos pessoais sem relevância profissional.
