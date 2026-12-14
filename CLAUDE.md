@@ -1,5 +1,7 @@
 # Contexto do projeto — Diana Blum
 
+> **Leitura obrigatória:** consulte também [`docs/CONTEXTO-IA.md`](docs/CONTEXTO-IA.md), que é o contexto operacional central compartilhado entre as IAs e registra o estado atual dos PRs, a automação de seguidores e as regras de validação.
+
 **Leitura obrigatória para assistentes de IA:** consulte primeiro [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md), que contém o contexto central, responsabilidades, regras de negócio, metas, arquitetura, estado dos PRs e checklist de trabalho. Este arquivo é um ponto de entrada compacto.
 
 Este arquivo é a memória de contexto do projeto para assistentes de IA, incluindo Claude. Leia-o antes de propor ou executar mudanças relacionadas à carreira, planejamento, metas ou gestão da Diana Blum.
