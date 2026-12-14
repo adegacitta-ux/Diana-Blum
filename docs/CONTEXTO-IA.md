@@ -174,5 +174,27 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Referência visual indicada pelo Ronan em 14/12/2026: site da Becca Bartlett (Bandzoogle) — bio com história e prova, ouvir na página, imprensa com fonte, galeria ampla. Aplicado ao EPK: bio reescrita com história e seção Trajetória com marcos reais; sem copiar prêmios ou fatos que não são da Diana.
 - Prospecção registrada em 14/12/2026: Rafa Stuart respondeu no WhatsApp Business (12h01) que a agenda da casa está comprometida com músicos fixos. Retorno negativo por agenda, porta aberta para data avulsa/substituição. Detalhe e próximos passos em `docs/PROSPECCAO.md`; resposta de agradecimento pronta para o Ronan enviar, não enviada automaticamente.
 - Prévia de site em modelo de artista mergeada em 14/12/2026 em `site/index.html` (referência ankerichards.com indicada pelo Ronan), publicada em https://adegacitta-ux.github.io/Diana-Blum/site/ com noindex; EPK atual segue como página principal até decisão do Ronan. PR #16 fechado por conflito de registro e substituído.
-- Análise crítica completa registrada em 14/12/2026 em `docs/ANALISE-E-EVOLUCAO.md`, com erros do Ronan, da Diana e dos dois, linha de base e tabela de acompanhamento semanal. Toda segunda, junto da leitura de seguidores, atualizar a tabela e o estado de cada ponto fraco.
-- Plano para resolver os pontos da análise criado em 14/12/2026 em `docs/PLANO-PARA-RESOLVER.md`: 8 frentes com dono, prazo e prova de resolução, acompanhadas na tabela semanal de evolução.
+- Diagnóstico e acompanhamento contínuo em `docs/ANALISE-E-EVOLUCAO.md`; plano de melhoria em `docs/PLANO-PARA-RESOLVER.md`. A versão atual separa fatos, hipóteses e lacunas e não presume falta de comprometimento de nenhum dos dois.
+
+
+## 11. Acompanhamento da parceria e evolução
+
+A pedido do Ronan em 14/12/2026, manter registro contínuo da evolução profissional e da parceria entre Ronan e Diana. Toda atualização relevante deve ser registrada no GitHub, sem esperar novo pedido.
+
+- Documento principal: `docs/ANALISE-E-EVOLUCAO.md`.
+- Plano de ações: `docs/PLANO-PARA-RESOLVER.md`.
+- Revisão semanal sugerida: segunda-feira; revisão mensal das responsabilidades e metas.
+- Acompanhar compromisso, iniciativa, responsabilidade, evolução, participação e resultados, usando exemplos e evidências.
+- Comparar a execução com as responsabilidades de cada um, nunca o volume bruto de tarefas entre papéis diferentes.
+- Registrar entregas, combinados, prazos, renegociações, impedimentos, resultados, decisões e próximos passos.
+- Status: sem dados, pendente, cumprido, renegociado, não cumprido ou bloqueado.
+- Não concluir que alguém é desinteressado, negligente ou menos comprometido sem evidências e sem considerar a perspectiva dos dois.
+- Em 14/12/2026, Ronan declarou que não consegue avaliar quem demonstra mais vontade. Essa incerteza é a linha de base; não há classificação de comprometimento.
+- Toda revisão deve registrar data, fonte, fatos, interpretação (se houver), decisão, responsável e prazo.
+- Preservar a privacidade e não registrar conteúdo íntimo desnecessário. Registrar apenas o que for relevante para a parceria profissional e a carreira artística.
+
+### Estado do registro técnico
+- Branch: `docs/acompanhamento-evolucao-ronan-diana`.
+- Base consultada: `main` em `d3acfdf31a9f3c44215a595101480620eb5096ea`.
+- PR #19 permanece aberto e não mesclado; esta atualização segue em branch própria para evitar assumir que aquele PR foi integrado.
+- Registrar o número e o estado do PR desta atualização após sua criação.
