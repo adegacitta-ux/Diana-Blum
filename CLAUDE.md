@@ -88,3 +88,12 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - Não exponha dados pessoais ou financeiros sensíveis em páginas públicas, logs ou documentação.
 - Se uma decisão importante não estiver documentada, houver conflito entre documentação e código, ou faltar confirmação de regra de negócio, pergunte antes de assumir.
 - Ao concluir tarefas, atualize [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md) e este arquivo com decisões, commits, testes e pendências.
+
+
+## Direção estratégica confirmada por Ronan — 14/12/2026
+
+- Objetivo principal da parceria: desenvolver a carreira artística de Diana Blum.
+- Modelo de relação desejado: profissional.
+- Orientar recomendações pela evolução artística, posicionamento, público, agenda e sustentabilidade financeira; não confundir desenvolvimento da carreira com desenvolvimento de ferramentas ou apenas crescimento de seguidores.
+- Preservar o protagonismo e a autonomia artística de Diana e a responsabilidade comercial de Ronan.
+- Não tratar decisões unilaterais de Ronan como acordo mútuo. Registrar aceite explícito de ambos antes de considerar o acordo profissional concluído.
