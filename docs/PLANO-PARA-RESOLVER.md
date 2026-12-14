@@ -62,3 +62,10 @@ Consequências para as decisões:
 - Preservar a autonomia artística da Diana e a responsabilidade comercial de Ronan.
 - Decisões relevantes sobre posicionamento, agenda, cachês e condições da parceria devem ser discutidas e registradas.
 - Acordos só serão considerados mútuos depois da concordância explícita dos dois.
+
+## Meta financeira e ritmo de crescimento — 14/12/2026
+
+- Decisão de Ronan: não fixar ainda uma meta de renda mensal para os próximos seis meses. A meta permanece **indefinida**, até haver dados suficientes de custos, cachês, demanda e resultados.
+- Ritmo desejado: **crescimento gradual**, priorizando qualidade das apresentações, consistência artística e sustentabilidade da agenda.
+- Próxima ação: acompanhar resultados reais e, em revisão conjunta, construir uma meta financeira viável. Não inventar um valor provisório.
+- Status de governança: decisão de Ronan, **pendente de alinhamento com Diana**; não presumir aceite dela.
