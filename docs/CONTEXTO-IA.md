@@ -179,3 +179,12 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Rascunho do acordo de trabalho Ronan e Diana registrado em 14/12/2026 em `docs/ACORDO-DE-TRABALHO.md`. Ronan decidiu ajustar antes de enviar; nada foi enviado à Diana. Cachê por formato e divisão financeira seguem como [definir].
 - Cachê definido pelo Ronan em 14/12/2026: R$ 300 por apresentação; primeira apresentação em casa nova, para conhecer o trabalho, R$ 250. Registrado no acordo e no plano. Divisão financeira/comissão ainda não definida.
 - Estratégia de entrada definida pelo Ronan em 14/12/2026: pocket show gratuito em dia alternativo, como quarta-feira, para casas conhecerem a Diana; depois, primeira apresentação paga R$ 250 e cachê padrão R$ 300.
+
+
+## Direção estratégica da parceria — 14/12/2026
+
+- Ronan definiu o objetivo principal como **desenvolver a carreira artística de Diana Blum**.
+- O modelo desejado de relação é **profissional**.
+- Orientar o plano pela construção de carreira: evolução artística, posicionamento, público, agenda e sustentabilidade financeira. Não reduzir o sucesso a seguidores, ferramentas ou faturamento isolado.
+- Ronan atua no empresariamento e na frente comercial; Diana mantém protagonismo nas decisões e execução artística.
+- Decisões que afetem os dois devem ser discutidas e registradas. Não presumir que a definição de Ronan representa aceite da Diana; o acordo só será mútuo após concordância explícita dela.
