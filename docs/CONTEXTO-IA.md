@@ -69,7 +69,15 @@ Referência registrada em **14/12/2026**:
 - Ideia do Reel: “eu preciso de 114 pessoas”.
 - Plano enviado à Diana por DM de `@ronancitta` e por e-mail em 14/12/2026.
 
-O painel deve acompanhar o número de seguidores como indicador editável. O número salvo é uma medição informada/atualizada manualmente, não uma integração automática com a API do Instagram. Não afirmar que o painel busca seguidores automaticamente.
+Estratégia: 3 Reels por semana (show ao vivo, voz e violão, bastidores), contagem regressiva nos Stories, collabs com artistas locais, divulgação em shows em outras casas e ativação da rede pessoal pelo @ronancitta. Nunca comprar seguidores nem fazer follow/unfollow.
+Metas semanais: 920 em 21/12/2026, 950 em 28/12/2026, 975 em 04/01/2027, 1.000+ em 11/01/2027 e 1.020 em 14/01/2027.
+Plano B se não bater 1.000 até 15/01/2027: primeira live como convidada no perfil de artista parceiro ou casa contratante (nunca do Città) e seguir a contagem para a segunda live no perfil dela.
+Pendente fora do código: trocar o link da bio do @a.diana.blum (Linktree) pelo endereço do EPK. Há compromisso na agenda do Ronan em 28/12/2026 às 18h com a Diana convidada.
+
+### Automação de seguidores
+
+`data/instagram-seguidores.json` na `main` guarda username, followers, posts, goal, updated_at e source. O Muse atualiza esse arquivo toda segunda-feira com leitura real do perfil, usando token fine-grained do Ronan limitado a este repositório (Contents), guardado no cofre do Muse, nunca no código. Não edite esse JSON com número inventado.
+O PR #6 faz o painel ler esse JSON na aba Metas, mostrando a data da atualização; se a leitura falhar, usa o campo manual `instagram_seguidores` em `metas/2027-01` como reserva. Ou seja: a medição é automática semanal via arquivo, não integração direta com a API do Instagram.
 
 ## 5. Arquitetura e dados
 
@@ -126,3 +134,13 @@ Os estados acima são um retrato de 14/12/2026. Antes de agir, consulte o GitHub
 - [ ] Dados históricos e privacidade preservados.
 - [ ] PR criado/atualizado com validação e pendências explícitas.
 - [ ] Este documento e `CLAUDE.md` atualizados quando decisões/estado mudarem.
+
+
+## 9. EPK público e conversão
+
+- `index.html` é a página para contratantes: SEO local, Open Graph, schema.org, GA4, vídeos do YouTube, formatos de contratação, repertório, galeria, seção Instagram, canais, CTA de WhatsApp para o Ronan e formulário Formspree.
+- Nunca publicar depoimento fictício ou placeholder ("Nome do Cliente"). A seção de depoimentos só volta com depoimentos reais, com nome e tipo de evento.
+- Não inventar preço, cachê, casa onde ela tocou, número de shows ou resultado. Sem dado confirmado, deixar a decisão aberta para o Ronan.
+- PR #7 (aberto em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
+- PR #3 (rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
+- PR #8 foi fechado como duplicado do PR #9; o conteúdo único dele foi incorporado neste documento. PR #9 criou este contexto central e já foi mesclado.
