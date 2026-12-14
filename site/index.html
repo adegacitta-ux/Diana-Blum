@@ -91,6 +91,12 @@ footer{padding:34px;text-align:center;color:#a99a82;font-size:14px;background:#1
     <p>Em janeiro de 2027, estreia sua Live no Instagram e abre agenda para novas casas e eventos na região.</p>
   </div>
   <img src="../photo-1.jpg" alt="Diana Blum cantando ao vivo">
+  <div style="margin-top:28px;background:#fff;border:1px solid #e3d3ba;border-radius:18px;padding:24px">
+    <h3 style="font-family:Fraunces,serif;color:var(--wine);font-size:24px;margin-bottom:10px">Bio curta para divulgação</h3>
+    <p id="bio-curta" style="font-size:16px;line-height:1.65">Diana Blum é cantora e compositora de Limeira/SP. Com repertório de MPB, Pop, Jazz e Rock Acústico em versões intimistas, se apresenta em restaurantes, wine bars, casamentos e eventos corporativos em Limeira, Campinas, Americana, Piracicaba, São Paulo capital e região, em formatos de voz e violão ou voz e playback.</p>
+    <button class="btn" type="button" id="copiar-bio" style="margin-top:16px;border:0;cursor:pointer">Copiar bio</button>
+    <span id="bio-copiada" style="margin-left:10px"></span>
+  </div>
 </div></section>
 
 <section id="videos"><div class="wrap">
@@ -163,6 +169,8 @@ footer{padding:34px;text-align:center;color:#a99a82;font-size:14px;background:#1
 
 <footer>Diana Blum · Limeira/SP · Contratações: Ronan Citta</footer>
 <script>
+const copiarBio=document.getElementById('copiar-bio');
+if(copiarBio)copiarBio.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bio-curta').textContent.trim());document.getElementById('bio-copiada').textContent='Bio copiada.';}catch(e){document.getElementById('bio-copiada').textContent='Selecione o texto e copie manualmente.';}});
 fetch('../data/instagram-seguidores.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(d&&d.followers) document.getElementById('seguidores').textContent=Number(d.followers).toLocaleString('pt-BR')+'+';
 }).catch(()=>{});
