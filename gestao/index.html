@@ -55,6 +55,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 <a href="#financeiro">Financeiro</a>
 <a href="#producao">Produção</a>
 <a href="#repertorio">Repertório</a>
+<a href="#metas">Metas</a>
 </nav>
 </div>
 </header>
@@ -165,10 +166,12 @@ const COLS=Object.keys(SCHEMA);
 const D={};COLS.forEach(c=>D[c]=[]);
 let filt='Todas',q='',unsubs=[];
 const loaded=new Set();
+let META={lives:0,reels:0,w1_contatos:0,w1_followups:0,w1_propostas:0,w2_contatos:0,w2_followups:0,w2_propostas:0,w3_contatos:0,w3_followups:0,w3_propostas:0,w4_contatos:0,w4_followups:0,w4_propostas:0};
+let metaError='';
 
 function route(){
  const h=(location.hash||'#evolucao').slice(1);
- const v=['evolucao','prospeccao','agenda','financeiro','producao','repertorio'].includes(h)?h:'evolucao';
+ const v=['evolucao','prospeccao','agenda','financeiro','producao','repertorio','metas'].includes(h)?h:'evolucao';
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
  return v;
 }
@@ -177,7 +180,7 @@ function render(){
  if(loaded.size<COLS.length)return;
  kpis();
  $('#status').style.display='none';
- $('#view').innerHTML=({evolucao:vEvo,prospeccao:vCasas,agenda:vShows,financeiro:vFin,producao:vProd,repertorio:vRep})[v]();
+ $('#view').innerHTML=({evolucao:vEvo,prospeccao:vCasas,agenda:vShows,financeiro:vFin,producao:vProd,repertorio:vRep,metas:vMetas})[v]();
 }
 function fin(){
  const inv=D.despesas.reduce((a,x)=>a+(+x.valor||0),0);
@@ -290,6 +293,30 @@ function vProd(){
  <div class="steps">${ETAPAS.map((e,k)=>`<span class="${k<i?'done':k===i?'now':''}">${esc(e)}</span>`).join('')}</div>
  ${p.notas?`<p class="notes">${esc(p.notas)}</p>`:''}<div class="acts"><button class="ghost" data-av="${esc(p.id)}">Avançar etapa</button><button class="ghost" data-ed="producao/${esc(p.id)}">Editar</button></div></div>`}).join('')||'<div class="empty">Nenhuma faixa em produção.</div>'}</div>`;
 }
+function vMetas(){
+ const realizados=D.shows.filter(s=>s.status==='Realizado'&&s.data>='2027-01-01'&&s.data<='2027-01-31').length;
+ const reelsTotal=(Number(META.reels_cantando)||0)+(Number(META.reels_apresentacao)||0);
+ const contatosTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_contatos'])||0),0);
+ const followupsTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_followups'])||0),0);
+ const propostasTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_propostas'])||0),0);
+ const semanas=[['1 a 7 jan','w1'],['8 a 14 jan','w2'],['15 a 21 jan','w3'],['22 a 31 jan','w4']];
+ const campo=(key,label,target)=>`<label style="display:block;margin:8px 0"><span class="meta">${label} · meta ${target}</span><input name="${key}" type="number" min="0" step="1" value="${Math.max(0,Number(META[key])||0)}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"></label>`;
+ const pct=(n,t)=>Math.min(100,Math.round((Number(n)||0)/t*100));
+ const card=(label,n,t)=>`<div class="card"><span class="meta">${label}</span><b style="display:block;font-size:28px">${n}/${t}</b><div class="prog"><i style="width:${pct(n,t)}%"></i></div></div>`;
+ return `<div class="top"><h2>Metas · Janeiro 2027</h2><span class="badge">Plano mensal</span></div>
+ <p class="meta">Acompanhe as entregas artísticas e a prospecção comercial. Shows realizados são contabilizados automaticamente pela Agenda; lives, reels e atividades comerciais são atualizados abaixo.</p>
+ <div class="big">${card('Shows realizados',realizados,2)}${card('Lives realizadas',META.lives||0,2)}${card('Reels publicados',reelsTotal,2)}</div>
+ <div class="big">${card('Novas casas contatadas',contatosTotal,40)}${card('Follow-ups',followupsTotal,40)}${card('Propostas enviadas',propostasTotal,8)}</div>
+ <div class="card" style="margin-bottom:12px"><h3>Responsabilidades</h3><p class="notes"><b>Ronan:</b> prospecção, negociação, propostas, follow-ups e fechamento dos shows.</p><p class="notes"><b>Diana:</b> lives, reels, repertório e preparação das apresentações.</p><p class="notes"><b>Ambos:</b> acompanhar os resultados e organizar a agenda.</p></div>
+ <form id="goalsForm" class="card">
+ <h3>Entregas de conteúdo</h3>
+ ${campo('lives','Lives realizadas',2)}${campo('reels_cantando','Reel 1 · Diana cantando',1)}${campo('reels_apresentacao','Reel 2 · apresentação como artista',1)}
+ <div class="sec">Prospecção semanal</div><p class="meta">Meta por semana: 10 novos contatos, 10 follow-ups e 2 propostas. O total planejado no mês é 40, 40 e 8, respectivamente.</p>
+ ${semanas.map(([label,k])=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>${label}</b>${campo(k+'_contatos','Novas casas contatadas',10)}${campo(k+'_followups','Follow-ups realizados',10)}${campo(k+'_propostas','Propostas enviadas',2)}</div>`).join('')}
+ <div class="acts"><button class="btn" type="submit">Salvar acompanhamento</button></div>
+ <p class="meta" id="metaSaveStatus">${metaError?esc(metaError):'As alterações ficam compartilhadas no painel quando salvas.'}</p>
+ </form>`;
+}
 function vRep(){
  const M=D.musicas.filter(m=>!q||((m.titulo||'')+' '+(m.artista||'')).toLowerCase().includes(q.toLowerCase()));
  const pr=D.musicas.filter(m=>m.status==='Pronta').length;
@@ -339,6 +366,13 @@ $('#view').addEventListener('click',e=>{
  if(b.dataset.tg){const m=D.musicas.find(x=>x.id===b.dataset.tg);if(m){const {id,...r}=m;save('musicas',id,{...r,status:r.status==='Pronta'?'A preparar':'Pronta'})}}
  if(b.dataset.av){const p=D.producao.find(x=>x.id===b.dataset.av);if(p){const {id,...r}=p;const i=ETAPAS.indexOf(r.etapa);if(i<ETAPAS.length-1)save('producao',id,{...r,etapa:ETAPAS[i+1]})}}
 });
+$('#view').addEventListener('submit',async e=>{
+ if(e.target.id!=='goalsForm')return;e.preventDefault();
+ const fd=new FormData(e.target),next={};for(const [k,v] of fd.entries())next[k]=Math.max(0,Math.floor(Number(v)||0));
+ const status=$('#metaSaveStatus');status.textContent='Salvando…';
+ try{await setDoc(doc(fs,'metas','2027-01'),next,{merge:true});META={...META,...next};status.textContent='Acompanhamento salvo.';render()}
+ catch(err){status.textContent='Não foi possível salvar. Verifique as regras de acesso do Firestore: '+err.message}
+});
 $('#view').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
 window.addEventListener('hashchange',render);
 route();
@@ -352,6 +386,7 @@ onAuthStateChanged(auth,u=>{
  $('#login').style.display='none';$('#sair').hidden=false;$('#who').textContent='· '+(u.email||'');
  $('#status').style.display='block';$('#status').textContent='Carregando dados…';
  const timer=setTimeout(()=>{if(loaded.size<COLS.length)$('#status').textContent='Os dados estão demorando para carregar. Verifique a conexão.'},10000);
+ unsubs.push(onSnapshot(doc(fs,'metas','2027-01'),snap=>{META=snap.exists()?{...META,...snap.data()}:META;metaError='';render()},e=>{metaError='Metas não sincronizadas: '+e.message;render()}));
  COLS.forEach(col=>unsubs.push(onSnapshot(collection(fs,col),snap=>{
   D[col]=snap.docs.map(d=>({id:d.id,...d.data()}));loaded.add(col);if(loaded.size===COLS.length)clearTimeout(timer);render();
  },e=>{clearTimeout(timer);$('#status').style.display='block';$('#status').textContent=e.code==='permission-denied'?'Esta conta ('+u.email+') não tem acesso ao painel. Clique em Sair e entre com a conta autorizada.':'Erro ao carregar: '+e.message})));
