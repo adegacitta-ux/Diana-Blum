@@ -295,17 +295,22 @@ function vProd(){
 }
 function vMetas(){
  const realizados=D.shows.filter(s=>s.status==='Realizado'&&s.data>='2027-01-01'&&s.data<='2027-01-31').length;
+ const reelsTotal=(Number(META.reels_cantando)||0)+(Number(META.reels_apresentacao)||0);
+ const contatosTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_contatos'])||0),0);
+ const followupsTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_followups'])||0),0);
+ const propostasTotal=['w1','w2','w3','w4'].reduce((n,k)=>n+(Number(META[k+'_propostas'])||0),0);
  const semanas=[['1 a 7 jan','w1'],['8 a 14 jan','w2'],['15 a 21 jan','w3'],['22 a 31 jan','w4']];
  const campo=(key,label,target)=>`<label style="display:block;margin:8px 0"><span class="meta">${label} · meta ${target}</span><input name="${key}" type="number" min="0" step="1" value="${Math.max(0,Number(META[key])||0)}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"></label>`;
  const pct=(n,t)=>Math.min(100,Math.round((Number(n)||0)/t*100));
  const card=(label,n,t)=>`<div class="card"><span class="meta">${label}</span><b style="display:block;font-size:28px">${n}/${t}</b><div class="prog"><i style="width:${pct(n,t)}%"></i></div></div>`;
  return `<div class="top"><h2>Metas · Janeiro 2027</h2><span class="badge">Plano mensal</span></div>
  <p class="meta">Acompanhe as entregas artísticas e a prospecção comercial. Shows realizados são contabilizados automaticamente pela Agenda; lives, reels e atividades comerciais são atualizados abaixo.</p>
- <div class="big">${card('Shows realizados',realizados,2)}${card('Lives realizadas',META.lives||0,2)}${card('Reels publicados',META.reels||0,2)}</div>
+ <div class="big">${card('Shows realizados',realizados,2)}${card('Lives realizadas',META.lives||0,2)}${card('Reels publicados',reelsTotal,2)}</div>
+ <div class="big">'+card('Novas casas contatadas',contatosTotal,40)+card('Follow-ups',followupsTotal,40)+card('Propostas enviadas',propostasTotal,8)+'</div>
  <div class="card" style="margin-bottom:12px"><h3>Responsabilidades</h3><p class="notes"><b>Ronan:</b> prospecção, negociação, propostas, follow-ups e fechamento dos shows.</p><p class="notes"><b>Diana:</b> lives, reels, repertório e preparação das apresentações.</p><p class="notes"><b>Ambos:</b> acompanhar os resultados e organizar a agenda.</p></div>
  <form id="goalsForm" class="card">
  <h3>Entregas de conteúdo</h3>
- ${campo('lives','Lives realizadas',2)}${campo('reels','Reels publicados',2)}
+ ${campo('lives','Lives realizadas',2)}${campo('reels_cantando','Reel 1 · Diana cantando',1)}${campo('reels_apresentacao','Reel 2 · apresentação como artista',1)}
  <div class="sec">Prospecção semanal</div><p class="meta">Meta por semana: 10 novos contatos, 10 follow-ups e 2 propostas. O total planejado no mês é 40, 40 e 8, respectivamente.</p>
  ${semanas.map(([label,k])=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>${label}</b>${campo(k+'_contatos','Novas casas contatadas',10)}${campo(k+'_followups','Follow-ups realizados',10)}${campo(k+'_propostas','Propostas enviadas',2)}</div>`).join('')}
  <div class="acts"><button class="btn" type="submit">Salvar acompanhamento</button></div>
