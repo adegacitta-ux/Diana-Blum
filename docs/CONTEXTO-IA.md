@@ -178,3 +178,4 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Plano para resolver os pontos da análise criado em 14/12/2026 em `docs/PLANO-PARA-RESOLVER.md`: 8 frentes com dono, prazo e prova de resolução, acompanhadas na tabela semanal de evolução.
 - Rascunho do acordo de trabalho Ronan e Diana registrado em 14/12/2026 em `docs/ACORDO-DE-TRABALHO.md`. Ronan decidiu ajustar antes de enviar; nada foi enviado à Diana. Cachê por formato e divisão financeira seguem como [definir].
 - Cachê definido pelo Ronan em 14/12/2026: R$ 300 por apresentação; primeira apresentação em casa nova, para conhecer o trabalho, R$ 250. Registrado no acordo e no plano. Divisão financeira/comissão ainda não definida.
+- Estratégia de entrada definida pelo Ronan em 14/12/2026: pocket show gratuito em dia alternativo, como quarta-feira, para casas conhecerem a Diana; depois, primeira apresentação paga R$ 250 e cachê padrão R$ 300.
