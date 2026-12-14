@@ -2,7 +2,7 @@
 
 > **Leia este documento antes de qualquer tarefa neste repositório.** Ele complementa o `CLAUDE.md` e funciona como registro operacional compartilhado entre ChatGPT, Claude, Codex e outras IAs. Atualize-o quando decisões, escopo, estado de PRs ou regras de negócio mudarem.
 
-**Última revisão:** 14/12/2026  
+**Última revisão:** 14/12/2026 — integração consolidada no PR #12  
 **Repositório:** `adegacitta-ux/Diana-Blum`  
 **Branch de produção:** `main`
 
@@ -102,13 +102,14 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 - Commit de merge confirmado: `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
 - A aba Metas de janeiro está integrada à `main`. Isso não significa que a validação funcional com Firebase foi concluída.
 
-### Pull requests abertos — não mesclados
-- PR #5 — [Adiciona evidências das metas artísticas](https://github.com/adegacitta-ux/Diana-Blum/pull/5). Branch: `feature/evidencias-metas-janeiro-2027`. Inclui link e data de cada Reel/live, link para abrir evidência e contagem baseada no link registrado. **Validação pendente:** salvar links/datas com as duas contas autorizadas, recarregar e confirmar persistência e abertura dos links.
-- PR #6 — [Adiciona acompanhamento de seguidores do Instagram nas Metas](https://github.com/adegacitta-ux/Diana-Blum/pull/6). Branch: `feature/metas-seguidores-instagram`. Inclui base inicial 886, card de seguidores/meta 1.000, texto de contexto e campo editável `instagram_seguidores`. **Validação pendente:** conferir 886/1000, salvar valor de teste, recarregar e confirmar persistência; verificar permissões Firestore.
+### Integração das metas — PR #12
+- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12). Branch: `feature/metas-integradas-2027`. Consolida os campos de links/datas dos dois Reels e das duas lives, os indicadores baseados em evidências, o card de seguidores e a leitura de `data/instagram-seguidores.json`.
+- A leitura de seguidores é automática pelo JSON atualizado semanalmente pelo Muse. Se o JSON não carregar, o painel exibe `instagram_seguidores` como campo manual de reserva.
+- Links e datas são salvos como texto; indicadores numéricos permanecem numéricos no documento Firestore `metas/2027-01`.
+- O usuário informou que os testes funcionais no painel estão funcionando. A revisão de código confirmou o caminho de leitura do JSON e o fluxo de salvamento. A sessão autenticada no Firebase e as regras Firestore não foram auditadas por esta integração; conferir novamente após a publicação.
+- PRs #5 e #6 permanecem abertos como origem histórica das alterações e só devem ser fechados como substituídos após o merge do PR #12.
 
-**Importante sobre a integração:** PR #5 e PR #6 foram criados separadamente a partir da `main` que já contém o PR #4. Ambos alteram `gestao/index.html` e `CLAUDE.md`; portanto, ao integrar, verificar conflitos e combinar as mudanças conscientemente. Não assumir que um PR já contém o outro. Não mesclar nenhum deles apenas porque está aberto ou aparece como mergeable. A validação funcional descrita nos próprios PRs deve ser concluída antes do merge.
-
-Os estados acima são um retrato de 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
+Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
 
 ## 7. Regras de trabalho para qualquer IA
 
