@@ -84,3 +84,10 @@ Ao final de janeiro, avaliar os resultados com base nas entregas efetivamente re
 - Não invente resultados, contatos, propostas ou shows. Diferencie dados registrados de metas planejadas.
 - Não exponha dados pessoais ou financeiros sensíveis em páginas públicas, logs ou documentação.
 - Se uma decisão importante não estiver documentada aqui ou no código, pergunte antes de assumir.
+
+## Campanha dos 1.000 seguidores (dez/2026)
+
+- Em 14/12/2026, @a.diana.blum tinha 886 seguidores. O Instagram só libera Live própria para conta pública com 1.000 seguidores ou mais; meta de segurança: 1.020 até 14/01/2027.
+- Plano enviado à Diana por DM do @ronancitta e e-mail em 14/12/2026, com prazo de 2 semanas (28/12/2026) para responder e postar o Reel de lançamento da campanha ("eu preciso de 114 pessoas").
+- A aba Metas do painel acompanha os seguidores no campo `instagram_seguidores` do documento `metas/2027-01`.
+- O trabalho de empresário da Diana é só do Ronan. Não envolva o Città Boteco de Vinhos nem as contas do boteco na carreira dela — o Città também é da esposa dele. A alavanca pessoal é o @ronancitta.
