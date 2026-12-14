@@ -168,3 +168,7 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - PR #11 mergeado: padrões de kits profissionais no EPK — prova em números, agenda de janeiro, material para divulgação e seguidores dinâmicos.
 - Convite para a Diana usar o Muse e conectar os assistentes enviado por DM do @ronancitta.
 - Pendentes: validação dos PRs #5 e #6 no Firestore; PR #3 em rascunho aguardando token da Diana; confirmar Spotify e rider técnico dela; definir faixa de cachê por formato; resposta da Diana até 28/12.
+
+- Kit do contratante em PDF de uma página criado em 14/12/2026 (`kit-contratante-diana-blum.pdf`, botão de download no hero do EPK), para envio rápido por WhatsApp às casas.
+- Referência de EPK indicada pelo Ronan em 14/12/2026: Bandzoogle, templates por objetivo; para a Diana vale o modelo de booking (citação real no topo, bio, fotos em alta para baixar, música, vídeo, rider/stage plot e contato). Bio curta copiável adicionada ao EPK; faltam citação real, áudio de amostra e rider confirmados.
+- Referência visual indicada pelo Ronan em 14/12/2026: site da Becca Bartlett (Bandzoogle) — bio com história e prova, ouvir na página, imprensa com fonte, galeria ampla. Aplicado ao EPK: bio reescrita com história e seção Trajetória com marcos reais; sem copiar prêmios ou fatos que não são da Diana.

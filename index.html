@@ -873,6 +873,7 @@
     <div class="hero-cta-group">
       <a class="btn btn-primary" id="whatsapp-hero" href="#" aria-label="Conversar via WhatsApp (abre em nova aba)">Conversar no WhatsApp</a>
       <a class="btn btn-outline" href="#videos">Assistir vídeos</a>
+      <a class="btn btn-outline" href="kit-contratante-diana-blum.pdf" download>Baixar kit do contratante (PDF)</a>
     </div>
     <div class="hero-trust"><span>Restaurantes e wine bars</span><span>Casamentos</span><span>Eventos corporativos</span><span>Repertório personalizado</span></div>
     <p class="hero-location">Baseada em <span>Limeira/SP</span> • Atende São Paulo capital, Campinas, Americana, Piracicaba e região</p>
@@ -918,9 +919,15 @@
   <div class="wrap">
     <h2 class="section-title">Sobre</h2>
     <div class="bio">
-      <p>Diana Blum apresenta um repertório de MPB, Pop, Jazz e clássicos em versões intimistas, criando experiências musicais elegantes para wine bars, restaurantes, eventos corporativos e apresentações especiais.</p>
+      <p>Há vozes que enchem o ambiente e vozes que abraçam. A de Diana Blum, cantora e compositora de Limeira/SP, faz as duas coisas: repertório de MPB, Pop, Jazz e clássicos em versões intimistas, na medida para wine bars, restaurantes, casamentos e eventos corporativos.</p>
       <p>Com presença marcante e sensibilidade na interpretação, Diana transforma cada apresentação em uma experiência sonora sofisticada — a trilha perfeita para ambientes que valorizam qualidade e autenticidade.</p>
       <p>Diana Blum atua em São Paulo capital, Limeira, Americana, Campinas, Piracicaba, Rio Claro, Santa Bárbara d'Oeste, Araras e região, levando música ao vivo para eventos corporativos, restaurantes, wine bars, casamentos e celebrações especiais.</p>
+    </div>
+    <div class="card" style="margin-top:28px;background:#fff;border:1px solid var(--parchment-line);border-radius:14px;padding:22px">
+      <h3 style="color:var(--wine-deep);margin-bottom:10px">Bio curta para divulgação</h3>
+      <p id="bio-curta" style="font-size:15px;line-height:1.65">Diana Blum é cantora e compositora de Limeira/SP. Com repertório de MPB, Pop, Jazz e Rock Acústico em versões intimistas, se apresenta em restaurantes, wine bars, casamentos e eventos corporativos em Limeira, Campinas, Americana, Piracicaba, São Paulo capital e região, em formatos de voz e violão ou voz e playback.</p>
+      <button class="btn btn-primary" type="button" id="copiar-bio" style="margin-top:16px">Copiar bio</button>
+      <span id="bio-copiada" class="meta" style="margin-left:10px"></span>
     </div>
     <div class="tags">
       <span class="tag">MPB</span>
@@ -928,6 +935,20 @@
       <span class="tag">Jazz</span>
       <span class="tag">Rock Acústico</span>
       <span class="tag">Covers & Autorais</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAJETÓRIA ===================== -->
+<section id="trajetoria">
+  <div class="wrap-wide">
+    <h2 class="section-title" style="color:var(--cream);">Trajetória</h2>
+    <p class="section-lead">Uma artista em movimento, construindo público e agenda show a show.</p>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>shows realizados no histórico</span></div>
+      <div class="stat"><b>8</b><span>cidades atendidas na região</span></div>
+      <div class="stat"><b>2027</b><span>agenda de janeiro aberta</span></div>
+      <div class="stat"><b>Live</b><span>estreia programada para janeiro</span></div>
     </div>
   </div>
 </section>
@@ -1232,6 +1253,13 @@
 
   // Initialize all WhatsApp links
   document.addEventListener('DOMContentLoaded', function() {
+    const copiarBio = document.getElementById('copiar-bio');
+    if (copiarBio) copiarBio.addEventListener('click', async () => {
+      const texto = document.getElementById('bio-curta').textContent.trim();
+      try { await navigator.clipboard.writeText(texto); document.getElementById('bio-copiada').textContent = 'Bio copiada.'; }
+      catch (e) { document.getElementById('bio-copiada').textContent = 'Selecione o texto e copie manualmente.'; }
+      trackConversion('click_copiar_bio');
+    });
     fetch('data/instagram-seguidores.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
       if (d && Number.isFinite(Number(d.followers))) {
         const el = document.getElementById('stat-seguidores');
