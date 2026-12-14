@@ -2,7 +2,7 @@
 
 > **Leia este documento antes de qualquer tarefa neste repositório.** Ele complementa o `CLAUDE.md` e funciona como registro operacional compartilhado entre ChatGPT, Claude, Codex e outras IAs. Atualize-o quando decisões, escopo, estado de PRs ou regras de negócio mudarem.
 
-**Última revisão:** 14/12/2026 — integração consolidada no PR #12  
+**Última revisão:** 14/12/2026 — PR #12 integrado à main  
 **Repositório:** `adegacitta-ux/Diana-Blum`  
 **Branch de produção:** `main`
 
@@ -102,14 +102,16 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 - Commit de merge confirmado: `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
 - A aba Metas de janeiro está integrada à `main`. Isso não significa que a validação funcional com Firebase foi concluída.
 
-### Integração das metas — PR #12
-- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12). Branch: `feature/metas-integradas-2027`. Consolida os campos de links/datas dos dois Reels e das duas lives, os indicadores baseados em evidências, o card de seguidores e a leitura de `data/instagram-seguidores.json`.
-- A leitura de seguidores é automática pelo JSON atualizado semanalmente pelo Muse. Se o JSON não carregar, o painel exibe `instagram_seguidores` como campo manual de reserva.
-- Links e datas são salvos como texto; indicadores numéricos permanecem numéricos no documento Firestore `metas/2027-01`.
-- O usuário informou que os testes funcionais no painel estão funcionando. A revisão de código confirmou o caminho de leitura do JSON e o fluxo de salvamento. A sessão autenticada no Firebase e as regras Firestore não foram auditadas por esta integração; conferir novamente após a publicação.
-- PRs #5 e #6 permanecem abertos como origem histórica das alterações e só devem ser fechados como substituídos após o merge do PR #12.
+### Integração das metas — concluída
+- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12): **mesclado em `main`** em 14/12/2026.
+- Commit de merge/squash: `b30b940c82e21b169da3aac4cf94d9fc5f014c3e`.
+- O painel agora reúne links e datas dos 2 Reels e das 2 lives, links para abrir evidências e indicadores de conclusão baseados em links registrados.
+- O card de seguidores lê `data/instagram-seguidores.json`, mostra a meta de 1.000 e a data da atualização. Se a leitura automática não estiver disponível, aparece `instagram_seguidores` como campo manual de reserva.
+- Links/datas são salvos como texto e indicadores numéricos como números no documento Firestore `metas/2027-01`.
+- O usuário informou que os testes funcionais no painel estão funcionando. A revisão do código confirmou os caminhos de leitura e salvamento; esta integração não executou uma sessão autenticada real no Firebase nem auditou as regras do Firestore.
+- PR #5 e PR #6 foram **fechados sem merge**, pois suas alterações foram substituídas pela integração consolidada no PR #12.
 
-Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
+Antes de qualquer alteração futura, consulte o estado atual do GitHub; não reabra os PRs #5/#6 para reaplicar as mesmas mudanças.
 
 ## 7. Regras de trabalho para qualquer IA
 
