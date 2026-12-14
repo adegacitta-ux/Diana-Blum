@@ -19,3 +19,17 @@ Levantamento por posts públicos recentes de música ao vivo em Limeira. Confirm
 - AABB Limeira — @aabblimeira
 - Pesqueiro do Lelê — @pesqueiro_dolele
 Oferta de entrada: primeira apresentação R$ 250 para conhecer o trabalho; cachê padrão R$ 300.
+
+## Filtro de perfil da casa
+Antes de abordar, confirmar o perfil: entra casa de MPB, Pop, Jazz, Rock Acústico, voz e violão e ambiente de conversa/restaurante. Fica fora casa só de sertanejo, pagode, funk ou balada, como o Agrobar. Na dúvida, olhar os últimos posts de programação da casa.
+
+## Cidades vizinhas — candidatas a confirmar perfil (14/12/2026)
+- Américo Bar — @americobar
+- Bella Napoles — @bellanapoles_
+- Bluesteco Bar — @bluestecobar
+- Cabana do Sol — @cabanadosol
+- On The Beach Espetaria — @onthebeachespetaria
+- Spot Urbano — @spoturbano
+- Vibes Americana — @vibes.americana
+- Édem Americana — @edem.americana
+- ~~Agrobar Americana — @agrobar.americana~~ — mesmo perfil sertanejo, fora.
