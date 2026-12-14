@@ -11,7 +11,7 @@ Contatos comerciais feitos pelo Ronan como empresário artístico, com resultado
 ## Casas de Limeira com música ao vivo — alvos levantados em 14/12/2026
 Levantamento por posts públicos recentes de música ao vivo em Limeira. Confirmar programação e contato antes de abordar; não abordar o Città.
 - O Escritório Chopp Bar — @oescritoriochoppbar
-- Agrobar Limeira — @agrobar.limeira
+- ~~Agrobar Limeira — @agrobar.limeira~~ — fora da lista: só toca sertanejo (correção do Ronan em 14/12/2026)
 - Stout Burger Limeira — @stoutburgerlimeira
 - O Pirata Bar — @opiratabar
 - Choperia Estância — @choperiaestancia
