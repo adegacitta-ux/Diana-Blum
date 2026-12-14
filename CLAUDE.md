@@ -64,7 +64,7 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 
 - Em 14/12/2026, o perfil `@a.diana.blum` tinha 886 seguidores. A meta mínima para Live própria é 1.000 seguidores com conta pública; meta de segurança: 1.020.
 - Plano enviado à Diana por DM de `@ronancitta` e por e-mail em 14/12/2026. Prazo de duas semanas, até 28/12/2026, para responder e publicar o Reel de lançamento (“eu preciso de 114 pessoas”).
-- O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A contagem é manual, não integração automática.
+- O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A medição é automática semanal: o Muse grava `data/instagram-seguidores.json` e o PR #6 faz o painel ler esse arquivo, com campo manual como reserva.
 - O trabalho de empresário é responsabilidade de Ronan. Não envolver Città Boteco nem contas do boteco, que também é da esposa; a alavanca pessoal definida é `@ronancitta`.
 
 ## Estado dos PRs — referência de 14/12/2026
@@ -73,7 +73,9 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - PR #5 aberto, não mesclado: [evidências de lives e Reels](https://github.com/adegacitta-ux/Diana-Blum/pull/5). Testar salvar links/datas, recarregar e abrir evidências.
 - PR #6 aberto, não mesclado: [seguidores Instagram](https://github.com/adegacitta-ux/Diana-Blum/pull/6). Testar card 886/1000, salvar valor, recarregar e confirmar regras Firestore.
 - PRs #5 e #6 partiram da mesma `main` e alteram os mesmos arquivos (`gestao/index.html` e `CLAUDE.md`). Verificar conflitos e integrar conscientemente; um não contém automaticamente as mudanças do outro.
-- Não mesclar PRs #5/#6 sem validação funcional e revisão do diff. Sempre conferir o estado atual diretamente no GitHub antes de agir.
+- PR #7 aberto: conversão do EPK (sem depoimentos fictícios, orçamento por formato no WhatsApp, links reais do Instagram).
+- PR #3 em rascunho: integração com Instagram Graph API, depende de token da Diana como secret.
+- Não mesclar PRs sem validação funcional e revisão do diff. Sempre conferir o estado atual diretamente no GitHub antes de agir.
 
 ## Orientações para trabalhar neste repositório
 
