@@ -97,3 +97,10 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - Orientar recomendações pela evolução artística, posicionamento, público, agenda e sustentabilidade financeira; não confundir desenvolvimento da carreira com desenvolvimento de ferramentas ou apenas crescimento de seguidores.
 - Preservar o protagonismo e a autonomia artística de Diana e a responsabilidade comercial de Ronan.
 - Não tratar decisões unilaterais de Ronan como acordo mútuo. Registrar aceite explícito de ambos antes de considerar o acordo profissional concluído.
+
+## Meta financeira e ritmo de crescimento — decisão de Ronan em 14/12/2026
+
+- Meta de renda mensal nos próximos seis meses: **indefinida**; não inventar ou presumir um valor.
+- Ritmo desejado: **crescimento gradual**, priorizando qualidade, consistência artística e sustentabilidade.
+- É uma decisão de Ronan, **pendente de alinhamento com Diana**; não tratar como aceite bilateral.
+- Definir meta financeira posteriormente com base em custos e resultados reais.
