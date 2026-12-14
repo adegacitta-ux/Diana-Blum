@@ -77,7 +77,7 @@ Pendente fora do código: trocar o link da bio do @a.diana.blum (Linktree) pelo 
 ### Automação de seguidores
 
 `data/instagram-seguidores.json` na `main` guarda username, followers, posts, goal, updated_at e source. O Muse atualiza esse arquivo toda segunda-feira com leitura real do perfil, usando token fine-grained do Ronan limitado a este repositório (Contents), guardado no cofre do Muse, nunca no código. Não edite esse JSON com número inventado.
-O PR #6 faz o painel ler esse JSON na aba Metas, mostrando a data da atualização; se a leitura falhar, usa o campo manual `instagram_seguidores` em `metas/2027-01` como reserva. Ou seja: a medição é automática semanal via arquivo, não integração direta com a API do Instagram.
+O PR #12, já mesclado, faz o painel ler esse JSON na aba Metas, mostrando a data da atualização; se a leitura falhar, usa o campo manual `instagram_seguidores` em `metas/2027-01` como reserva. Ou seja: a medição é automática semanal via arquivo, não integração direta com a API do Instagram.
 
 ## 5. Arquitetura e dados
 
@@ -172,12 +172,12 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Base verificada: @a.diana.blum com 886 seguidores e 26 posts; faltam 114 para a Live própria.
 - Plano dos 1.000 e roteiro do Reel enviados à Diana por DM do @ronancitta e por e-mail, prazo 28/12/2026; compromisso na agenda do Ronan em 28/12 às 18h com Diana convidada.
 - Monitoramento semanal de seguidores criado (segundas, cerca de 10h) com preenchimento automático de `data/instagram-seguidores.json` via token limitado a este repositório.
-- PR #6 criado pelo Codex (seguidores na aba Metas) e complementado pelo Muse para o painel ler o JSON automático; aguardando validação no Firestore.
+- PR #6 foi criado pelo Codex para os seguidores na aba Metas e complementado pelo Muse para leitura automática do JSON; posteriormente, o conteúdo foi consolidado no PR #12. Naquele momento, ainda aguardava validação no Firestore.
 - PR #7 mergeado: EPK sem depoimentos fictícios, orçamento por formato no WhatsApp, links reais do Instagram e polimento visual com barra fixa de orçamento no celular.
 - PR #8 fechado como duplicado; PR #9 mergeado criando este contexto central; PR #10 mergeado incorporando o conteúdo único do #8.
 - PR #11 mergeado: padrões de kits profissionais no EPK — prova em números, agenda de janeiro, material para divulgação e seguidores dinâmicos.
 - Convite para a Diana usar o Muse e conectar os assistentes enviado por DM do @ronancitta.
-- Pendentes: validação dos PRs #5 e #6 no Firestore; PR #3 em rascunho aguardando token da Diana; confirmar Spotify e rider técnico dela; definir faixa de cachê por formato; resposta da Diana até 28/12.
+- Pendentes: validar o acesso e a autenticação do painel no Firestore após a publicação; PR #3 em rascunho aguardando token da Diana; confirmar Spotify e rider técnico dela; definir faixa de cachê por formato; resposta da Diana até 28/12.
 
 - Kit do contratante em PDF de uma página criado em 14/12/2026 (`kit-contratante-diana-blum.pdf`, botão de download no hero do EPK), para envio rápido por WhatsApp às casas.
 - Referência de EPK indicada pelo Ronan em 14/12/2026: Bandzoogle, templates por objetivo; para a Diana vale o modelo de booking (citação real no topo, bio, fotos em alta para baixar, música, vídeo, rider/stage plot e contato). Bio curta copiável adicionada ao EPK; faltam citação real, áudio de amostra e rider confirmados.
