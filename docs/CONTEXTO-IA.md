@@ -2,7 +2,7 @@
 
 > **Leia este documento antes de qualquer tarefa neste repositório.** Ele complementa o `CLAUDE.md` e funciona como registro operacional compartilhado entre ChatGPT, Claude, Codex e outras IAs. Atualize-o quando decisões, escopo, estado de PRs ou regras de negócio mudarem.
 
-**Última revisão:** 14/12/2026 — integração consolidada no PR #12  
+**Última revisão:** 14/12/2026 — consistência documental atualizada no PR #22; integração consolidada no PR #12  
 **Repositório:** `adegacitta-ux/Diana-Blum`  
 **Branch de produção:** `main`
 
@@ -148,7 +148,7 @@ Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir,
 - PR #3 (rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
 - PR #8 foi fechado como duplicado do PR #9; o conteúdo único dele foi incorporado neste documento. PR #9 criou este contexto central e já foi mesclado.
 - PR #18 foi mesclado e substituiu o PR #16, fechado sem merge. PR #17 também foi mesclado.
-- PRs #19, #20 e #21 permanecem abertos e não mesclados. PR #3 permanece aberto em rascunho.
+- PRs #19, #20 e #21 permanecem abertos e não mesclados. PR #22 está aberto, nesta branch, para corrigir os registros de 14/12/2026. PR #3 permanece aberto em rascunho.
 
 ### Separação dos canais de contato e identidade dos registros — 14/12/2026
 
