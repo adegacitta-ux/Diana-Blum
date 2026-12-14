@@ -837,6 +837,22 @@
     .reveal{opacity:1;transform:none;transition:none;}
     .hero-trust{opacity:1;animation:none;}
   }
+
+  /* ---------- PROVA / AGENDA / MATERIAL ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .stat{background:var(--ink-soft);border:1px solid rgba(227,172,96,.2);border-radius:16px;padding:24px 18px;text-align:center;}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:34px;color:var(--amber-bright);line-height:1;}
+  .stat span{display:block;margin-top:8px;font-size:13px;color:#c9b5a0;line-height:1.45;}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .agenda-card{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:rgba(9,6,4,.28);border:1px solid rgba(241,230,211,.28);border-radius:18px;padding:28px;}
+  .agenda-card h3{font-size:26px;color:#fbf4e6;margin-bottom:8px;}
+  .agenda-card p{color:#e8dcc8;line-height:1.6;max-width:52ch;}
+  .format-meta{margin-top:14px;font-size:13px;color:var(--amber-bright);letter-spacing:.02em;}
+  .press-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .press-item{display:block;text-decoration:none;background:#fff;border:1px solid var(--parchment-line);border-radius:14px;overflow:hidden;color:var(--ink-text);}
+  .press-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+  .press-item span{display:block;padding:12px 14px;font-size:14px;font-weight:500;}
+  @media (max-width:760px){.press-grid{grid-template-columns:repeat(2,1fr);}}
 </style>
 </head>
 <body>
@@ -865,6 +881,18 @@
 
 <!-- ===================== MAIN CONTENT ===================== -->
 <main id="main-content">
+
+<!-- ===================== PROVA RÁPIDA ===================== -->
+<section style="padding:56px 0 8px;">
+  <div class="wrap-wide">
+    <div class="stats">
+      <div class="stat"><b>12</b><span>shows no histórico registrado</span></div>
+      <div class="stat"><b>8</b><span>cidades atendidas na região e capital</span></div>
+      <div class="stat"><b>6</b><span>formatos para cada tipo de evento</span></div>
+      <div class="stat"><b id="stat-seguidores">886</b><span>seguidores no Instagram e crescendo</span></div>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== ASSISTA DIANA BLUM ===================== -->
 <section id="videos">
@@ -913,33 +941,52 @@
       <div class="format-card">
         <h3>Voz e Playback</h3>
         <p>Repertório completo com base instrumental, ideal para eventos maiores.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum no formato Voz e Playback. Data: __/__/____. Cidade: ____. Tipo de evento: ____. Nº de convidados: ____." aria-label="Pedir orçamento de Voz e Playback pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
       <div class="format-card">
         <h3>Voz e Violão</h3>
         <p>Formato intimista, perfeito para ambientes tranquilos e cheios de conversa.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum no formato Voz e Violão. Data: __/__/____. Cidade: ____. Tipo de evento: ____. Nº de convidados: ____." aria-label="Pedir orçamento de Voz e Violão pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
       <div class="format-card">
         <h3>Eventos Corporativos</h3>
         <p>Trilha sonora sofisticada para confraternizações, coquetéis e recepções.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum para um evento corporativo. Data: __/__/____. Cidade: ____. Empresa: ____. Nº de convidados: ____." aria-label="Pedir orçamento de Eventos Corporativos pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
       <div class="format-card">
         <h3>Restaurantes</h3>
         <p>Ambientação elegante durante o jantar, sem sobrepor as conversas à mesa.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum para o meu restaurante. Cidade: ____. Dia da semana pretendido: ____. Horário: ____." aria-label="Pedir orçamento de Restaurantes pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
       <div class="format-card">
         <h3>Wine Bars</h3>
         <p>Repertório intimista que valoriza a experiência do vinho e da boa companhia.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum para o meu wine bar. Cidade: ____. Dia da semana pretendido: ____. Horário: ____." aria-label="Pedir orçamento de Wine Bars pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
       <div class="format-card">
         <h3>Eventos Privados</h3>
         <p>Aniversários, casamentos e celebrações com repertório personalizado.</p>
+        <p class="format-meta">Duração e repertório combinados para o seu evento</p>
         <a class="btn btn-primary format-cta" href="#" data-wa-message="Olá Ronan, quero um orçamento da Diana Blum para um evento privado. Data: __/__/____. Cidade: ____. Tipo de celebração: ____. Nº de convidados: ____." aria-label="Pedir orçamento de Eventos Privados pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AGENDA ===================== -->
+<section class="band-wine" id="agenda">
+  <div class="wrap-wide">
+    <div class="agenda-card">
+      <div>
+        <h3>Agenda aberta para janeiro de 2027</h3>
+        <p>Datas para restaurantes, wine bars, casamentos e eventos corporativos em Limeira e região. Conte a data e o formato que você imagina e receba a proposta.</p>
+      </div>
+      <a class="btn btn-primary" id="whatsapp-agenda" href="#" aria-label="Consultar agenda pelo WhatsApp (abre em nova aba)">Consultar minha data</a>
     </div>
   </div>
 </section>
@@ -1016,6 +1063,20 @@
 </section>
 
 <!-- Depoimentos: seção removida até haver depoimentos reais de contratantes -->
+
+<!-- ===================== MATERIAL PARA DIVULGAÇÃO ===================== -->
+<section class="band-parchment" id="material">
+  <div class="wrap-wide">
+    <h2 class="section-title">Material para divulgação</h2>
+    <p class="section-lead">Fechou a data? Baixe as fotos oficiais para divulgar o show na sua casa ou evento.</p>
+    <div class="press-grid">
+      <a class="press-item" href="hero.jpg" download><img src="hero.jpg" alt="Diana Blum cantando ao microfone" loading="lazy"><span>Foto principal ↓</span></a>
+      <a class="press-item" href="photo-1.jpg" download><img src="photo-1.jpg" alt="Diana Blum se apresentando ao vivo" loading="lazy"><span>Foto ao vivo 1 ↓</span></a>
+      <a class="press-item" href="photo-2.jpg" download><img src="photo-2.jpg" alt="Diana Blum cantando em apresentação" loading="lazy"><span>Foto ao vivo 2 ↓</span></a>
+      <a class="press-item" href="photo-3.jpg" download><img src="photo-3.jpg" alt="Diana Blum no palco" loading="lazy"><span>Foto ao vivo 3 ↓</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== INSTAGRAM ===================== -->
 <section id="instagram">
@@ -1171,6 +1232,12 @@
 
   // Initialize all WhatsApp links
   document.addEventListener('DOMContentLoaded', function() {
+    fetch('data/instagram-seguidores.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (d && Number.isFinite(Number(d.followers))) {
+        const el = document.getElementById('stat-seguidores');
+        if (el) el.textContent = Number(d.followers).toLocaleString('pt-BR');
+      }
+    }).catch(() => {});
     const revealEls = document.querySelectorAll('section .wrap, section .wrap-wide');
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -1181,7 +1248,8 @@
       'whatsapp-instagram',
       'whatsapp-contact',
       'whatsapp-float',
-      'whatsapp-sticky'
+      'whatsapp-sticky',
+      'whatsapp-agenda'
     ];
 
     document.querySelectorAll('[data-wa-message]').forEach(el => {
@@ -1204,7 +1272,8 @@
       'whatsapp-float': 'click_whatsapp_footer',
       'whatsapp-contact': 'click_whatsapp_contato',
       'whatsapp-instagram': 'click_whatsapp_instagram',
-      'whatsapp-sticky': 'click_whatsapp_sticky'
+      'whatsapp-sticky': 'click_whatsapp_sticky',
+      'whatsapp-agenda': 'click_whatsapp_agenda'
     };
     Object.keys(whatsappTrackingMap).forEach(id => {
       const element = document.getElementById(id);
