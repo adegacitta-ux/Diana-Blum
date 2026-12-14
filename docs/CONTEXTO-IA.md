@@ -197,4 +197,4 @@ A pedido do Ronan em 14/12/2026, manter registro contínuo da evolução profiss
 - Branch: `docs/acompanhamento-evolucao-ronan-diana`.
 - Base consultada: `main` em `d3acfdf31a9f3c44215a595101480620eb5096ea`.
 - PR #19 permanece aberto e não mesclado; esta atualização segue em branch própria para evitar assumir que aquele PR foi integrado.
-- Registrar o número e o estado do PR desta atualização após sua criação.
+- PR #20 — https://github.com/adegacitta-ux/Diana-Blum/pull/20 — aberto, não mesclado, com mergeability confirmada após revisão do diff. Branch: `docs/acompanhamento-evolucao-ronan-diana`. Último commit após correção de formatação: `f2372d78792dc3ecf36385bf5d2621b613801097`.
