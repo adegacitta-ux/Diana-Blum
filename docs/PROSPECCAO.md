@@ -62,3 +62,6 @@ Fora ou sem confirmação:
 - Bluesteco Bar — música ao vivo citada, mas posts recentes parados desde agosto; confirmar antes.
 - Édem Americana — samba/eventos pontuais, sem agenda regular confirmada.
 - O Pirata Bar — posts sem legenda, não deu para confirmar; verificar antes de abordar.
+
+## Estratégia de entrada — pocket show gratuito (decisão do Ronan em 14/12/2026)
+Como a Diana é iniciante, oferecer um pocket show gratuito em dia alternativo, como quarta-feira, para a casa conhecer o trabalho ao vivo. Formato curto, uma única vez por casa, com objetivo de virar data paga: primeira apresentação paga R$ 250 e cachê padrão R$ 300.
