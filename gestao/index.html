@@ -49,6 +49,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 <div class="kpi"><b id="kSa">–</b><span id="kSaL">falta recuperar do investimento</span><div class="bar"><i id="kBar" style="width:0"></i></div></div>
 </div>
 <nav id="nav">
+<a href="#evolucao">Evolução</a>
 <a href="#prospeccao">Prospecção</a>
 <a href="#agenda">Agenda</a>
 <a href="#financeiro">Financeiro</a>
@@ -94,6 +95,21 @@ main{padding:20px 0 60px}
 .song button.t.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .song div{flex:1}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.steps span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.steps .done{background:var(--line);color:var(--ink)}.steps .now{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.evo-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:6px 0 18px}
+.evo-hero .card b{display:block;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.card h3{margin:0 0 4px;font-size:17px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:12px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mute)}
+.months i{display:block;width:100%;max-width:28px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:2px}
+.months i.zero{background:var(--line)}
+.months b{font-size:12px;color:var(--ink);margin-bottom:2px}
+.hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.hbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .tr{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.hbar .tr i{display:block;height:100%;background:var(--acc)}
+.tl{list-style:none;margin:10px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 16px}.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+.tl b{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .song .e{border:0;background:none;color:var(--mute);min-height:44px;padding:0 8px}
 input.search{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
 .msg{padding:30px;text-align:center;color:var(--mute)}
@@ -151,8 +167,8 @@ let filt='Todas',q='',unsubs=[];
 const loaded=new Set();
 
 function route(){
- const h=(location.hash||'#prospeccao').slice(1);
- const v=['prospeccao','agenda','financeiro','producao','repertorio'].includes(h)?h:'prospeccao';
+ const h=(location.hash||'#evolucao').slice(1);
+ const v=['evolucao','prospeccao','agenda','financeiro','producao','repertorio'].includes(h)?h:'evolucao';
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
  return v;
 }
@@ -161,7 +177,7 @@ function render(){
  if(loaded.size<COLS.length)return;
  kpis();
  $('#status').style.display='none';
- $('#view').innerHTML=({prospeccao:vCasas,agenda:vShows,financeiro:vFin,producao:vProd,repertorio:vRep})[v]();
+ $('#view').innerHTML=({evolucao:vEvo,prospeccao:vCasas,agenda:vShows,financeiro:vFin,producao:vProd,repertorio:vRep})[v]();
 }
 function fin(){
  const inv=D.despesas.reduce((a,x)=>a+(+x.valor||0),0);
@@ -182,6 +198,50 @@ function kpis(){
  $('#kBar').style.width=(f.inv?Math.min(100,f.rec/f.inv*100):0)+'%';
 }
 const isLate=c=>c.proximo&&c.proximo<=today&&!['Fechado','Recusou'].includes(c.status);
+
+function vEvo(){
+ const ano=new Date().getFullYear()+'';
+ const R=D.shows.filter(s=>s.status==='Realizado'&&(s.data||'').startsWith(ano)).sort((a,b)=>a.data<b.data?-1:1);
+ const fut=D.shows.filter(s=>s.status==='Marcado'&&s.data>=today).sort((a,b)=>a.data<b.data?-1:1);
+ const locais={};R.forEach(s=>{const k=s.local||'Outro';locais[k]=(locais[k]||0)+1});
+ const L=Object.entries(locais).sort((a,b)=>b[1]-a[1]);const maxL=L.length?L[0][1]:1;
+ const mes=Array(12).fill(0);R.forEach(s=>mes[+s.data.slice(5,7)-1]++);const maxM=Math.max(1,...mes);
+ const nomes=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ const pr=D.musicas.filter(m=>m.status==='Pronta').length,tot=D.musicas.length;
+ const f=fin(),pct=f.inv?Math.min(100,f.rec/f.inv*100):0;
+ const cont=D.casas.filter(c=>c.ultimo).length,conv=D.casas.filter(c=>c.status==='Em conversa').length,fech=D.casas.filter(c=>c.status==='Fechado').length;
+ const single=D.producao.slice().sort((a,b)=>(a.inicio||'')<(b.inicio||'')?-1:1)[0];
+ const marcos=[];
+ if(R[0])marcos.push([R[0].data,'Primeiro show do ano · '+R[0].local]);
+ if(single&&single.inicio)marcos.push([single.inicio,'Início da produção do '+single.titulo]);
+ const fora=R.find(s=>!/citt/i.test(s.local||''));if(fora)marcos.push([fora.data,'Primeiro show em outra casa · '+fora.local]);
+ [5,10,15,20,30,50].forEach(n=>{if(R[n-1])marcos.push([R[n-1].data,n+'º show do ano · '+R[n-1].local])});
+ if(fut[0])marcos.push([fut[0].data,'Próximo show · '+fut[0].local]);
+ marcos.sort((a,b)=>a[0]<b[0]?-1:1);
+ const etapaI=single?Math.max(0,ETAPAS.indexOf(single.etapa)):0;
+ return `<div class="top"><h2>Sua evolução em ${ano}</h2></div>
+ <div class="evo-hero">
+  <div class="card"><span class="meta">Shows realizados</span><b>${R.length}</b></div>
+  <div class="card"><span class="meta">Casas diferentes</span><b>${L.length}</b></div>
+  <div class="card"><span class="meta">Músicas prontas</span><b>${pr}</b></div>
+  <div class="card"><span class="meta">Investimento recuperado</span><b>${pct.toFixed(0)}%</b></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>Shows por mês</h3><span class="meta">${fut.length?fut.length+' marcado'+(fut.length>1?'s':'')+' a seguir':'Nenhum show marcado ainda'}</span>
+   <div class="months">${mes.map((n,i)=>`<div>${n?`<b>${n}</b>`:''}<i class="${n?'':'zero'}" style="height:${n/maxM*100}%"></i>${nomes[i]}</div>`).join('')}</div></div>
+  <div class="card"><h3>Onde você já tocou</h3>${L.map(([k,n])=>`<div class="hbar"><span>${esc(k)}</span><span class="tr"><i style="width:${n/maxL*100}%"></i></span><span class="money">${n}</span></div>`).join('')||'<p class="meta">Nenhum show registrado.</p>'}</div>
+  <div class="card"><h3>Repertório voz e violão</h3><span class="meta">${pr} de ${tot} músicas prontas</span><div class="prog"><i style="width:${tot?pr/tot*100:0}%"></i></div>
+   ${['Internacional','Nacional'].map(sec=>{const t=D.musicas.filter(m=>m.secao===sec).length,p=D.musicas.filter(m=>m.secao===sec&&m.status==='Pronta').length;return `<div class="hbar"><span>${sec}</span><span class="tr"><i style="width:${t?p/t*100:0}%"></i></span><span class="money">${p}/${t}</span></div>`}).join('')}</div>
+  <div class="card"><h3>${single?esc(single.titulo):'Single'}</h3><span class="meta">${single?'Em produção desde '+br(single.inicio):'Nenhuma faixa em produção'}</span>
+   ${single?`<div class="steps">${ETAPAS.map((e,k)=>`<span class="${k<etapaI?'done':k===etapaI?'now':''}">${esc(e)}</span>`).join('')}</div>`:''}</div>
+  <div class="card"><h3>Investimento no projeto</h3><span class="meta">${brl(f.rec)} recuperados de ${brl(f.inv)} com ${f.n} shows</span><div class="prog"><i style="width:${pct}%"></i></div><span class="meta">Falta ${brl(f.saldo)}</span></div>
+  <div class="card"><h3>Novas casas</h3><span class="meta">Prospecção feita pelo empresário</span>
+   <div class="hbar"><span>Contatadas</span><span class="tr"><i style="width:100%"></i></span><span class="money">${cont}</span></div>
+   <div class="hbar"><span>Em conversa</span><span class="tr"><i style="width:${cont?conv/cont*100:0}%"></i></span><span class="money">${conv}</span></div>
+   <div class="hbar"><span>Fechadas</span><span class="tr"><i style="width:${cont?fech/cont*100:0}%"></i></span><span class="money">${fech}</span></div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Marcos</h3><ul class="tl">${marcos.map(([d,t])=>`<li><b>${br(d)}</b>${esc(t)}</li>`).join('')}</ul></div>`;
+}
 function vCasas(){
  const opts=['Todas','Follow-up vencido',...STATUS];
  const cnt=o=>o==='Todas'?D.casas.length:o==='Follow-up vencido'?D.casas.filter(isLate).length:D.casas.filter(c=>c.status===o).length;
