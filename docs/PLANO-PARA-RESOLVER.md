@@ -1,52 +1,63 @@
-# Plano para resolver — Diana Blum
+# Plano de acompanhamento e melhoria — Diana Blum
 
-Criado em 14/12/2026 a partir da análise crítica em `docs/ANALISE-E-EVOLUCAO.md`. Cada problema tem dono, prazo e prova de que foi resolvido.
+Este plano acompanha as hipóteses de `docs/ANALISE-E-EVOLUCAO.md`. Cada frente tem ação, responsável, evidência e estado. Não é uma lista de acusações. Ajustar prazos com os dois envolvidos.
 
-## 1. Diana entrar no jogo
-- Dono: Diana, com cobrança do Ronan.
-- Ação: responder DM/e-mail, aprovar o Reel da campanha e postar até 28/12/2026; depois, 3 Reels por semana entre 18h e 21h.
-- Prova: Reel publicado e resposta registrada.
-- Se não cumprir: conversa de alinhamento em 29/12 e revisão do acordo de trabalho.
+## 1. Alinhamento de trabalho
+- Responsáveis: Ronan e Diana.
+- Ação: conversar sobre objetivos, disponibilidade real, expectativas, autonomia artística, responsabilidades e forma de renegociar compromissos.
+- Evidência: acordo simples validado pelos dois, com entregas e prazos realistas.
+- Estado inicial: **Pendente — ainda não há confirmação de acordo conjunto.**
 
-## 2. Instagram à altura
-- Dono: Diana.
-- Ação: trocar o Linktree pelo EPK na bio; Stories de bastidor 2x por semana; parar de seguir em massa e reduzir a lista de seguindo aos poucos, sem follow/unfollow.
-- Prova: bio nova no ar e cadência registrada na leitura de segunda.
-- Meta: 920 em 21/12, 950 em 28/12, 1.000+ em 11/01, 1.020 em 14/01.
+## 2. Rotina de execução artística
+- Responsável principal: Diana; apoio e divulgação conforme combinado com Ronan.
+- Ação: definir uma rotina sustentável para preparação, repertório, ensaios, lives e Reels.
+- Evidência: calendário acordado, materiais publicados ou registros de preparação.
+- Estado inicial: **Sem dados suficientes para avaliar consistência ou descumprimento.**
 
-## 3. Prova social
-- Dono: Ronan.
-- Ação: pedir depoimento curto a cada casa/evento já realizado e a cada novo show de janeiro; registrar nome da casa, data e frase autorizada.
-- Prova: primeira citação real publicada no EPK/site.
-- Regra: nada de depoimento inventado.
+## 3. Prospecção e conversão comercial
+- Responsável principal: Ronan.
+- Ação: acompanhar novos contatos, follow-ups, propostas, respostas, negociações, shows fechados e motivos de perda.
+- Evidência: registros em `docs/PROSPECCAO.md` e propostas com status.
+- Referência já definida: 10 novos contatos, 10 follow-ups e 2 propostas por semana em janeiro de 2027.
+- Estado inicial: existe registro de contato com Rafa Stuart; não usar esse único registro como retrato completo sem revisar o pipeline.
 
-## 4. Material visual
-- Dono: Diana e Ronan.
-- Ação: sessão de fotos em cenário diferente do atual e vídeos curtos de shows em casas variadas; separar fotos horizontal, vertical e quadrada para divulgação.
-- Prova: galeria nova no EPK/site e material para baixar atualizado.
+## 4. Modelo comercial e financeiro
+- Responsáveis: Ronan e Diana, com condução comercial de Ronan.
+- Ação: definir piso de cachê por formato, custos, deslocamento, comissões, condições de pagamento e resultado líquido.
+- Evidência: tabela interna aprovada e aplicada às propostas.
+- Estado inicial: **Pendente de definição/validação.**
 
-## 5. Prospecção no volume do plano
-- Dono: Ronan.
-- Ação: 10 contatos novos, 10 follow-ups e 2 propostas por semana em janeiro; em dezembro, aquecer com os primeiros 20 contatos até 28/12.
-- Prova: registro em `docs/PROSPECCAO.md` e tabela de evolução de segunda.
-- Regra: retorno negativo também registra, como o Rafa Stuart.
+## 5. Materiais e posicionamento artístico
+- Responsáveis: Diana e Ronan, respeitando a autonomia artística da Diana.
+- Ação: revisar bio, repertório, fotos, vídeos, áudio demonstrativo e rider técnico; priorizar materiais reais que ajudem a contratação.
+- Evidência: materiais aprovados e disponíveis no EPK/kit.
+- Estado inicial: EPK e kit existem; áudio demonstrativo, rider e prova social precisam de confirmação.
 
-## 6. Preço definido
-- Dono: Ronan, com Diana.
-- Ação: definir faixa de cachê por formato (voz e violão, voz e playback, casamento, corporativo), piso de negociação e condições de deslocamento.
-- Prova: tabela interna registrada no painel; exibição pública só se o Ronan decidir.
+## 6. Acompanhamento de audiência
+- Responsável principal: Diana pela produção artística; Ronan apoia a distribuição pelo canal pessoal previamente definido.
+- Ação: registrar semanalmente seguidores, publicações e indicadores de conteúdo disponíveis.
+- Evidência: leitura real em `data/instagram-seguidores.json` e links dos conteúdos.
+- Regra: seguidores são um indicador de audiência e uma condição operacional para a Live considerada no plano, não uma medida de talento ou comprometimento.
+- Estado inicial: referência documentada em 14/12/2026; atualizar apenas com leitura real.
 
-## 7. Risco técnico
-- Dono: Muse, com aprovação do Ronan.
-- Ação: versionar regras do Firestore no repositório, revisar exposição do painel público e decidir o destino do PR #3 da API do Instagram.
-- Prova: regras no repo e decisão registrada no contexto.
+## 7. Saúde da parceria
+- Responsáveis: Ronan e Diana.
+- Ação: observar se a divisão de tarefas é clara, se ambos conseguem discordar, se os combinados são comunicados e se a carga está equilibrada.
+- Evidência: revisão semanal e ajustes registrados.
+- Estado inicial: **Sem dados suficientes.** Não presumir conflito ou desequilíbrio sem ouvir os dois.
 
-## 8. Acordo de trabalho
-- Dono: Ronan e Diana.
-- Ação: documento de uma página com responsabilidades, prazos, cadência de conteúdo, prospecção, divisão de tarefas e revisão semanal toda segunda.
-- Prova: acordo aceito pelos dois e registrado.
+## 8. Revisão técnica do sistema
+- Responsável: Ronan coordena; execução técnica conforme disponibilidade.
+- Ação: continuar a revisão de segurança Firestore, confirmação de gravação, importação e backups conforme prioridades técnicas já registradas na análise crítica.
+- Evidência: PRs, testes e validações documentados.
+- Estado inicial: existem pendências técnicas registradas; não confundir a revisão da relação profissional com a auditoria do sistema.
 
-## Ritmo
-- Segunda: leitura de seguidores, evolução da análise e revisão dos indicadores.
-- Terça a sábado: prospecção e conteúdo entre 18h e 21h.
-- Domingo: descanso e registro de evidências.
+## Ritmo de acompanhamento
+
+- **Semanal:** revisar entregas, iniciativas, obstáculos, resultados e próximos passos.
+- **Mensal:** rever divisão de responsabilidades, metas, modelo comercial e se as hipóteses iniciais continuam válidas.
+- Cada atualização deve registrar data, fonte, fato observado, interpretação (se houver), decisão e responsável.
+- Se uma pessoa não estiver presente na revisão, registrar a informação como perspectiva unilateral até ouvir a outra parte.
+
+## Histórico
+- **14/12/2026:** plano reorganizado para acompanhamento objetivo. Substituídas formulações acusatórias por hipóteses verificáveis; nenhuma ação é considerada descumprida sem evidência e prazo vencido.
