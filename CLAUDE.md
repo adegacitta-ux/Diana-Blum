@@ -84,3 +84,12 @@ Ao final de janeiro, avaliar os resultados com base nas entregas efetivamente re
 - Não invente resultados, contatos, propostas ou shows. Diferencie dados registrados de metas planejadas.
 - Não exponha dados pessoais ou financeiros sensíveis em páginas públicas, logs ou documentação.
 - Se uma decisão importante não estiver documentada aqui ou no código, pergunte antes de assumir.
+
+## Evidências das metas artísticas
+
+- O PR #5 (feature/metas-evidencias) adiciona campos para registrar link e data de cada entrega: reel_cantando_url, reel_cantando_data, reel_apresentacao_url, reel_apresentacao_data, live1_url, live1_data, live2_url e live2_data.
+- Esses campos são salvos no mesmo documento Firestore metas/2027-01.
+- O painel conta um Reel ou uma live como evidência registrada quando há um link preenchido; a data é armazenada como informação complementar.
+- O painel exibe um link para abrir a evidência, aceitando somente destinos iniciados por http:// ou https://.
+- Antes de mesclar, testar com as duas contas autorizadas: inserir links e datas, salvar, recarregar o painel e confirmar que os valores persistem e os links abrem.
+- Não registrar links privados que não possam ser acessados pela outra pessoa; preferir URLs compartilháveis do Instagram ou da gravação.
