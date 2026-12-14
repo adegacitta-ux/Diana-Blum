@@ -86,10 +86,12 @@ O PR #6 faz o painel ler esse JSON na aba Metas, mostrando a data da atualizaç�
 - Banco: Cloud Firestore.
 - EPK público e painel privado são superfícies diferentes; preservar essa separação.
 - Módulos do painel: Evolução, Prospecção, Agenda, Financeiro, Produção, Repertório e Metas.
-- Coleções utilizadas: `casas`, `shows`, `despesas`, `producao`, `musicas`.
+- Coleções utilizadas: `casas`, `shows`, `despesas`, `producao`, `musicas` e `metas`.
 - Documento de metas: `metas/2027-01`.
 - Existe histórico de 12 shows informado anteriormente. Preservar todos os registros históricos.
-- As regras atuais do Firestore não estão versionadas neste repositório. Não sobrescrevê-las nem presumir que permissões estejam corretas. Confirmar no Firebase Console e testar com as contas autorizadas antes de publicar alterações que dependam de novas leituras/gravações.
+- Firebase em uso: projeto `diana-blum-carreira`, na conta `ronancitta`. O projeto antigo `diana-blum-gestao` foi excluído.
+- Conforme configuração informada por Ronan em 14/12/2026, as regras do Firestore permitem leitura e escrita em todas as coleções, inclusive `metas/2027-01`, somente para quatro contas Google autorizadas com e-mail verificado. Não listar e-mails neste repositório público.
+- As regras não estão versionadas no repositório. Esta atualização é somente documental: não alterar regras, autenticação ou código de acesso. Confirmar no Firebase Console antes de qualquer mudança futura de permissões.
 
 ### Persistência das metas
 
@@ -107,7 +109,7 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 - A leitura de seguidores é automática pelo JSON atualizado semanalmente pelo Muse. Se o JSON não carregar, o painel exibe `instagram_seguidores` como campo manual de reserva.
 - Links e datas são salvos como texto; indicadores numéricos permanecem numéricos no documento Firestore `metas/2027-01`.
 - O usuário informou que os testes funcionais no painel estão funcionando. A revisão de código confirmou o caminho de leitura do JSON e o fluxo de salvamento. A sessão autenticada no Firebase e as regras Firestore não foram auditadas por esta integração; conferir novamente após a publicação.
-- PRs #5 e #6 permanecem abertos como origem histórica das alterações e só devem ser fechados como substituídos após o merge do PR #12.
+- PRs #5 e #6 estão fechados sem merge; o conteúdo consolidado de evidências e seguidores foi incorporado pelo PR #12, já mesclado.
 
 Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
 
@@ -142,9 +144,17 @@ Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir,
 - `index.html` é a página para contratantes: SEO local, Open Graph, schema.org, GA4, vídeos do YouTube, formatos de contratação, repertório, galeria, seção Instagram, canais, CTA de WhatsApp para o Ronan e formulário Formspree.
 - Nunca publicar depoimento fictício ou placeholder ("Nome do Cliente"). A seção de depoimentos só volta com depoimentos reais, com nome e tipo de evento.
 - Não inventar preço, cachê, casa onde ela tocou, número de shows ou resultado. Sem dado confirmado, deixar a decisão aberta para o Ronan.
-- PR #7 (aberto em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
+- PR #7 (mesclado em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
 - PR #3 (rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
 - PR #8 foi fechado como duplicado do PR #9; o conteúdo único dele foi incorporado neste documento. PR #9 criou este contexto central e já foi mesclado.
+- PR #18 foi mesclado e substituiu o PR #16, fechado sem merge. PR #17 também foi mesclado.
+- PRs #19, #20 e #21 permanecem abertos e não mesclados. PR #3 permanece aberto em rascunho.
+
+### Separação dos canais de contato e identidade dos registros — 14/12/2026
+
+- As mensagens de prospecção registradas em 14/12/2026 saíram do WhatsApp Business do Città. Isso descreve o canal usado nessa data, sem reescrever ou ocultar o histórico.
+- Próximos contatos comerciais da carreira da Diana devem sair do número pessoal do Ronan, mantendo a separação entre a operação do Città e o trabalho de empresário.
+- Os commits existentes foram feitos com a identidade `Città Boteco de Vinhos <adegacitta@gmail.com>`. Não reescrever o histórico. Os próximos commits devem usar a identidade `Ronan Città <ronancitta@gmail.com>`.
 
 ## 10. Plano dezembro/2026 a janeiro/2027 e registro de ações
 
@@ -172,7 +182,8 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Kit do contratante em PDF de uma página criado em 14/12/2026 (`kit-contratante-diana-blum.pdf`, botão de download no hero do EPK), para envio rápido por WhatsApp às casas.
 - Referência de EPK indicada pelo Ronan em 14/12/2026: Bandzoogle, templates por objetivo; para a Diana vale o modelo de booking (citação real no topo, bio, fotos em alta para baixar, música, vídeo, rider/stage plot e contato). Bio curta copiável adicionada ao EPK; faltam citação real, áudio de amostra e rider confirmados.
 - Referência visual indicada pelo Ronan em 14/12/2026: site da Becca Bartlett (Bandzoogle) — bio com história e prova, ouvir na página, imprensa com fonte, galeria ampla. Aplicado ao EPK: bio reescrita com história e seção Trajetória com marcos reais; sem copiar prêmios ou fatos que não são da Diana.
-- Prospecção registrada em 14/12/2026: Rafa Stuart respondeu no WhatsApp Business (12h01) que a agenda da casa está comprometida com músicos fixos. Retorno negativo por agenda, porta aberta para data avulsa/substituição. Detalhe e próximos passos em `docs/PROSPECCAO.md`; resposta de agradecimento pronta para o Ronan enviar, não enviada automaticamente.
+- Prospecção de 14/12/2026: 4 novos contatos (3 entre 10h46–10h47, incluindo Quintalzinho Bar/Rafa Stuart em registro único, mais Nosso Quintal), 9 follow-ups retomados por volta de 9h55 e 0 propostas. Rafa Stuart respondeu às 12h01 que a agenda do Quintalzinho está comprometida com músicos fixos; porta aberta para data avulsa/substituição. Detalhes em `docs/PROSPECCAO.md`.
+- Canto Wine Bar e Colheita Wine Bar (Campinas) foram abordados sem programação de música ao vivo confirmada, como exceções ao filtro vigente; pendência para ambos: confirmar programação.
 - Prévia de site em modelo de artista mergeada em 14/12/2026 em `site/index.html` (referência ankerichards.com indicada pelo Ronan), publicada em https://adegacitta-ux.github.io/Diana-Blum/site/ com noindex; EPK atual segue como página principal até decisão do Ronan. PR #16 fechado por conflito de registro e substituído.
 - Análise crítica completa registrada em 14/12/2026 em `docs/ANALISE-E-EVOLUCAO.md`, com erros do Ronan, da Diana e dos dois, linha de base e tabela de acompanhamento semanal. Toda segunda, junto da leitura de seguidores, atualizar a tabela e o estado de cada ponto fraco.
 - Plano para resolver os pontos da análise criado em 14/12/2026 em `docs/PLANO-PARA-RESOLVER.md`: 8 frentes com dono, prazo e prova de resolução, acompanhadas na tabela semanal de evolução.
