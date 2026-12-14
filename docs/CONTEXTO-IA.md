@@ -127,6 +127,7 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 
 ### Análise crítica
 - Relatório completo: [docs/ANALISE-CRITICA-2026-12-14.md](ANALISE-CRITICA-2026-12-14.md).
+- PR #19 — [Análise crítica integral e correção do contexto](https://github.com/adegacitta-ux/Diana-Blum/pull/19), aberto para revisão; inclui este relatório e a sincronização de `CONTEXTO-IA.md`/`CLAUDE.md`.
 - Prioridade P0: segurança/Firestore, confirmação de gravação, função de importação, validação do Pages e correção documental.
 - Prioridade P1: funil comercial e propostas rastreáveis.
 - Prioridade P2: rider, materiais artísticos, conteúdo e métricas de audiência.
