@@ -1,5 +1,7 @@
 # Contexto do projeto — Diana Blum
 
+**Leitura obrigatória para assistentes de IA:** consulte primeiro [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md), que contém o contexto central, responsabilidades, regras de negócio, metas, arquitetura, estado dos PRs e checklist de trabalho. Este arquivo é um ponto de entrada compacto.
+
 Este arquivo é a memória de contexto do projeto para assistentes de IA, incluindo Claude. Leia-o antes de propor ou executar mudanças relacionadas à carreira, planejamento, metas ou gestão da Diana Blum.
 
 ## Objetivo atual: metas de janeiro de 2027
@@ -30,57 +32,55 @@ Meta mensal (4 semanas):
 - 40 follow-ups.
 - 8 propostas enviadas.
 
-Prazos de acompanhamento:
-- Semana 1: até 07/01/2027.
-- Semana 2: até 14/01/2027.
-- Semana 3: até 21/01/2027.
-- Semana 4: até 31/01/2027.
-
 Follow-up significa retomar contato com uma casa ou contratante já abordado. Proposta enviada não significa show fechado. Não contabilize contato repetido como novo contato.
 
 ### Responsabilidades
 
 **Ronan**
-- Prospecção de casas e contratantes.
-- Contatos, follow-ups e negociações.
-- Envio de propostas e acompanhamento até o fechamento.
-- Buscar oportunidades para realizar os 2 shows.
+- Empresariamento, prospecção de casas e contratantes.
+- Contatos, follow-ups, negociações e envio de propostas.
+- Acompanhamento até o fechamento.
 
 **Diana**
-- Realizar as 2 lives.
-- Gravar e publicar os 2 Reels.
+- Realizar lives, gravar/publicar Reels.
 - Preparar repertório e apresentações.
 
 **Ambos**
 - Revisar os indicadores semanalmente.
 - Registrar entregas realizadas, pendências e próximos passos.
 
-### Critério de acompanhamento
-
-Acompanhar semanalmente:
-1. Meta prevista.
-2. Quantidade realizada.
-3. Quanto falta para atingir a meta.
-4. Responsável e prazo da próxima ação.
-
-Ao final de janeiro, avaliar os resultados com base nas entregas efetivamente realizadas e registradas. Não tratar metas como resultados garantidos.
-
 ## Contexto do sistema de gestão
 
 - Repositório: `adegacitta-ux/Diana-Blum`.
 - O projeto possui um EPK público e um painel privado de gestão em `/gestao/`.
-- O painel atual usa HTML/JavaScript em `gestao/index.html`, Firebase Authentication (Google) e Firestore.
-- Módulos existentes: Evolução, Prospecção, Agenda, Financeiro, Produção e Repertório.
-- Coleções já utilizadas: `casas`, `shows`, `despesas`, `producao` e `musicas`.
-- Há histórico de 12 shows informado no contexto do projeto. Preserve os registros históricos.
-- A implementação das metas de janeiro foi preparada na branch `feature/metas-janeiro-2027`, com PR #4. Verifique o estado atual do PR antes de continuar; não presuma que foi mesclado.
-- A funcionalidade proposta salva os dados das metas em `metas/2027-01`. Antes de publicar ou alterar essa funcionalidade, verifique as regras atuais do Firestore e valide permissões. Não substitua regras de segurança sem auditoria.
+- O painel usa HTML/JavaScript em `gestao/index.html`, Firebase Authentication (Google) e Firestore.
+- Módulos: Evolução, Prospecção, Agenda, Financeiro, Produção, Repertório e Metas.
+- Coleções utilizadas: `casas`, `shows`, `despesas`, `producao` e `musicas`.
+- Preserve o histórico de 12 shows informado no contexto do projeto.
+- Dados de metas de janeiro são persistidos no documento `metas/2027-01`.
+- Regras atuais do Firestore não estão versionadas neste repositório. Não as substitua às cegas. Verifique permissões no Firebase Console e valide leitura/gravação com as contas autorizadas.
+
+## Campanha dos 1.000 seguidores (dez/2026)
+
+- Em 14/12/2026, o perfil `@a.diana.blum` tinha 886 seguidores. A meta mínima para Live própria é 1.000 seguidores com conta pública; meta de segurança: 1.020.
+- Plano enviado à Diana por DM de `@ronancitta` e por e-mail em 14/12/2026. Prazo de duas semanas, até 28/12/2026, para responder e publicar o Reel de lançamento (“eu preciso de 114 pessoas”).
+- O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A contagem é manual, não integração automática.
+- O trabalho de empresário é responsabilidade de Ronan. Não envolver Città Boteco nem contas do boteco, que também é da esposa; a alavanca pessoal definida é `@ronancitta`.
+
+## Estado dos PRs — referência de 14/12/2026
+
+- PR #4 mesclado na `main`: [metas de janeiro](https://github.com/adegacitta-ux/Diana-Blum/pull/4), merge commit `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
+- PR #5 aberto, não mesclado: [evidências de lives e Reels](https://github.com/adegacitta-ux/Diana-Blum/pull/5). Testar salvar links/datas, recarregar e abrir evidências.
+- PR #6 aberto, não mesclado: [seguidores Instagram](https://github.com/adegacitta-ux/Diana-Blum/pull/6). Testar card 886/1000, salvar valor, recarregar e confirmar regras Firestore.
+- PRs #5 e #6 partiram da mesma `main` e alteram os mesmos arquivos (`gestao/index.html` e `CLAUDE.md`). Verificar conflitos e integrar conscientemente; um não contém automaticamente as mudanças do outro.
+- Não mesclar PRs #5/#6 sem validação funcional e revisão do diff. Sempre conferir o estado atual diretamente no GitHub antes de agir.
 
 ## Orientações para trabalhar neste repositório
 
-- Preserve o EPK público, os dados históricos e os módulos existentes.
-- Antes de editar, inspecione o estado atual da branch, os arquivos e os PRs relacionados.
+- Preserve o EPK público, dados históricos e módulos existentes.
+- Antes de editar, inspecione o estado atual da branch, arquivos e PRs relacionados.
 - Faça mudanças incrementais em branches e PRs; não publique diretamente em produção sem validação.
 - Não invente resultados, contatos, propostas ou shows. Diferencie dados registrados de metas planejadas.
 - Não exponha dados pessoais ou financeiros sensíveis em páginas públicas, logs ou documentação.
-- Se uma decisão importante não estiver documentada aqui ou no código, pergunte antes de assumir.
+- Se uma decisão importante não estiver documentada, houver conflito entre documentação e código, ou faltar confirmação de regra de negócio, pergunte antes de assumir.
+- Ao concluir tarefas, atualize [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md) e este arquivo com decisões, commits, testes e pendências.
