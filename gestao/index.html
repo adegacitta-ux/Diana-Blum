@@ -168,6 +168,8 @@ let filt='Todas',q='',unsubs=[];
 const loaded=new Set();
 let META={instagram_seguidores:886,lives:0,reels:0,w1_contatos:0,w1_followups:0,w1_propostas:0,w2_contatos:0,w2_followups:0,w2_propostas:0,w3_contatos:0,w3_followups:0,w3_propostas:0,w4_contatos:0,w4_followups:0,w4_propostas:0};
 let metaError='';
+let SEGUIDORES_AUTO=null;
+fetch('../data/instagram-seguidores.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Number.isFinite(Number(d.followers))){SEGUIDORES_AUTO=d;META.instagram_seguidores=Number(d.followers);render()}}).catch(()=>{});
 
 function route(){
  const h=(location.hash||'#evolucao').slice(1);
@@ -305,8 +307,8 @@ function vMetas(){
  const card=(label,n,t)=>`<div class="card"><span class="meta">${label}</span><b style="display:block;font-size:28px">${n}/${t}</b><div class="prog"><i style="width:${pct(n,t)}%"></i></div></div>`;
  return `<div class="top"><h2>Metas · Janeiro 2027</h2><span class="badge">Plano mensal</span></div>
  <p class="meta">Acompanhe as entregas artísticas e a prospecção comercial. Shows realizados são contabilizados automaticamente pela Agenda; lives, reels e atividades comerciais são atualizados abaixo.</p>
- <div class="big">${card('Shows realizados',realizados,2)}${card('Lives realizadas',META.lives||0,2)}${card('Reels publicados',reelsTotal,2)}${card('Seguidores no Instagram',META.instagram_seguidores??886,1000)}</div>
- <p class="meta">A Live própria só libera com conta pública e 1.000 seguidores ou mais. Base: 886 em 14/12/2026; meta de segurança: 1.020. Prazo do Reel da campanha: 28/12/2026.</p>
+ <div class="big">${card('Shows realizados',realizados,2)}${card('Lives realizadas',META.lives||0,2)}${card('Reels publicados',reelsTotal,2)}${card('Seguidores no Instagram',SEGUIDORES_AUTO?SEGUIDORES_AUTO.followers:(META.instagram_seguidores??886),1000)}</div>
+ <p class="meta">A Live própria só libera com conta pública e 1.000 seguidores ou mais. Base: 886 em 14/12/2026; meta de segurança: 1.020. Prazo do Reel da campanha: 28/12/2026.${SEGUIDORES_AUTO&&SEGUIDORES_AUTO.updated_at?' Atualização automática em '+new Date(SEGUIDORES_AUTO.updated_at).toLocaleDateString('pt-BR')+'.':''}</p>
  <div class="big">${card('Novas casas contatadas',contatosTotal,40)}${card('Follow-ups',followupsTotal,40)}${card('Propostas enviadas',propostasTotal,8)}</div>
  <div class="card" style="margin-bottom:12px"><h3>Responsabilidades</h3><p class="notes"><b>Ronan:</b> prospecção, negociação, propostas, follow-ups e fechamento dos shows.</p><p class="notes"><b>Diana:</b> lives, reels, repertório e preparação das apresentações.</p><p class="notes"><b>Ambos:</b> acompanhar os resultados e organizar a agenda.</p></div>
  <form id="goalsForm" class="card">
