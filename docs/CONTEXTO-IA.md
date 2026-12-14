@@ -188,3 +188,10 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Orientar o plano pela construção de carreira: evolução artística, posicionamento, público, agenda e sustentabilidade financeira. Não reduzir o sucesso a seguidores, ferramentas ou faturamento isolado.
 - Ronan atua no empresariamento e na frente comercial; Diana mantém protagonismo nas decisões e execução artística.
 - Decisões que afetem os dois devem ser discutidas e registradas. Não presumir que a definição de Ronan representa aceite da Diana; o acordo só será mútuo após concordância explícita dela.
+
+## Meta financeira e ritmo de crescimento — decisão de Ronan em 14/12/2026
+
+- Meta de renda mensal para os próximos seis meses: **indefinida por enquanto**. Não preencher com estimativa nem converter o cachê por show em renda mensal presumida.
+- Ritmo desejado: **crescimento gradual**, com prioridade para qualidade artística, consistência e sustentabilidade da agenda.
+- Tratar como decisão individual de Ronan, **pendente de alinhamento explícito com Diana**. Não registrar como acordo bilateral até que ela concorde.
+- Revisitar a meta financeira após reunir evidências de custos, cachês efetivamente recebidos, demanda, frequência de shows e resultado líquido.
