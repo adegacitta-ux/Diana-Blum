@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diana Blum — Gestão de carreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f8,#170a12);--card:light-dark(#ffffff,#24121d);--ink:light-dark(#22101a,#f6e9ef);--mute:light-dark(#76606b,#b79fab);--line:light-dark(#ecdde4,#3a2230);--wine:#4a0f2c;--acc:light-dark(#c2185b,#ff5c93);--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#b4560b,#ffa860)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--wine);color:#fbe9f1;padding:22px 0 0}
+header h1{font-size:clamp(32px,7vw,48px)}
+header p{margin:4px 0 18px;color:#e6bfd0;font-size:15px}
+.out{background:transparent;border:1px solid #e6bfd0;color:#fbe9f1;border-radius:8px;padding:2px 10px;font-size:13px;margin-left:6px}
+#login{display:none;text-align:center;padding:40px 16px}
+#login .btn{font-size:17px;padding:14px 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-bottom:18px}
+.kpi{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:28px;font-weight:700;line-height:1.1}
+.kpi span{font-size:13px;color:#e6bfd0}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#ff7aa8;border-radius:9px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#e6bfd0;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+<div class="wrap">
+<h1>Diana Blum</h1>
+<p>Gestão de carreira · uso interno <span id="who"></span> <button id="sair" class="out" hidden>Sair</button></p>
+<div class="kpis">
+<div class="kpi"><b id="kFu">–</b><span>follow-ups para hoje ou atrasados</span></div>
+<div class="kpi"><b id="kAg">–</b><span>casas aguardando resposta</span></div>
+<div class="kpi"><b id="kSh">–</b><span id="kShL">próximo show</span></div>
+<div class="kpi"><b id="kSa">–</b><span id="kSaL">falta recuperar do investimento</span><div class="bar"><i id="kBar" style="width:0"></i></div></div>
+</div>
+<nav id="nav">
+<a href="#prospeccao">Prospecção</a>
+<a href="#agenda">Agenda</a>
+<a href="#financeiro">Financeiro</a>
+<a href="#producao">Produção</a>
+<a href="#repertorio">Repertório</a>
+</nav>
+</div>
+</header>
+
+<style>
+main{padding:20px 0 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top h2{font-size:30px}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:600;border-radius:12px;padding:10px 16px;min-height:44px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card.late{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.name{font-weight:700;font-size:17px}
+.meta{color:var(--mute);font-size:14px}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}
+.b-Aguardando{background:light-dark(#fde7d6,#4a2a12);color:var(--warn)}
+.b-Conversa{background:light-dark(#dff1ff,#12324a);color:light-dark(#145a8a,#7cc4ff)}
+.b-Fechado{background:light-dark(#dcf3e6,#12392a);color:var(--ok)}
+.b-Recusou{background:light-dark(#eee,#333);color:var(--mute)}
+.b-Contatar{background:light-dark(#f7dde8,#4a1630);color:var(--acc)}
+.notes{margin:8px 0 0;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts button{min-height:40px;font-size:14px;padding:8px 12px;border-radius:10px}
+.empty{color:var(--mute);padding:20px;text-align:center}
+.sec{margin:22px 0 10px;font-size:15px;font-weight:700;color:var(--mute)}
+.money{font-variant-numeric:tabular-nums;font-weight:700}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:8px}
+.big .card b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.prog{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.song{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.song button.t{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700}
+.song button.t.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.song div{flex:1}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.steps span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.steps .done{background:var(--line);color:var(--ink)}.steps .now{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.song .e{border:0;background:none;color:var(--mute);min-height:44px;padding:0 8px}
+input.search{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.msg{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+<div id="login"><h2 style="font-size:30px;margin-bottom:10px">Entrar no painel</h2><p class="meta">Use a conta Google autorizada.</p><button class="btn" id="entrar">Entrar com Google</button></div>
+<div id="status" class="msg">Carregando…</div>
+<section id="view"></section>
+</main>
+
+<style>
+#ov{position:fixed;inset:0;background:rgba(10,0,6,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#ov.open{display:flex}
+#fm{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 24px}
+@media(min-width:700px){#ov{align-items:center}#fm{border-radius:20px}}
+#fm h2{font-size:26px;margin-bottom:10px}
+#fm label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+#fm input,#fm select,#fm textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+#fm textarea{min-height:80px}
+#fm .acts{justify-content:space-between;margin-top:16px}
+#fm .del{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+</style>
+<div id="ov"><form id="fm"></form></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,collection,doc,onSnapshot,setDoc,deleteDoc,writeBatch} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyAAyX1WrnZStIKQRogDsLnkvuRnof3CPko",authDomain:"diana-blum-gestao.firebaseapp.com",projectId:"diana-blum-gestao",storageBucket:"diana-blum-gestao.firebasestorage.app",messagingSenderId:"45426577812",appId:"1:45426577812:web:b6ad88c52bc58c52703f81"});
+const auth=getAuth(app),fs=getFirestore(app);
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=iso(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+const br=s=>{if(!s)return '—';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y.slice(2)};
+const brl=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+const STATUS=['A contatar','Aguardando resposta','Em conversa','Fechado','Recusou'];
+const ETAPAS=['Pré-produção','Arranjos','Gravação de instrumentos','Gravação de voz','Mixagem','Masterização','Distribuição','Lançado'];
+const bcls=s=>({'A contatar':'Contatar','Aguardando resposta':'Aguardando','Em conversa':'Conversa','Fechado':'Fechado','Recusou':'Recusou'}[s]||'');
+
+const SCHEMA={
+ casas:{t:'casa',f:[['nome','Nome da casa','text'],['cidade','Cidade','select',['Limeira','São Paulo','Campinas','Piracicaba','Americana','Outra']],['canal','Canal','select',['WhatsApp','Instagram','E-mail','Telefone','Presencial']],['contato','Contato (número, @ ou pessoa)','text'],['status','Status','select',STATUS],['ultimo','Último contato','date'],['proximo','Próximo follow-up','date'],['notas','Notas','textarea']]},
+ shows:{t:'show',f:[['data','Data','date'],['local','Local','text'],['cidade','Cidade','text'],['status','Status','select',['Marcado','Realizado','Cancelado']],['cache','Cachê total (R$)','number'],['retido','Retido p/ pagar investimento (R$)','number'],['notas','Notas','textarea']]},
+ despesas:{t:'despesa',f:[['item','Item','text'],['valor','Valor (R$)','number'],['data','Data','date'],['notas','Notas','textarea']]},
+ producao:{t:'faixa',f:[['titulo','Título','text'],['inicio','Início da produção','date'],['etapa','Etapa atual','select',ETAPAS],['lancamento','Lançamento previsto','date'],['notas','Notas','textarea']]},
+ musicas:{t:'música',f:[['titulo','Título','text'],['artista','Artista','text'],['secao','Seção','select',['Internacional','Nacional']],['status','Status','select',['Pronta','A preparar']]]}
+};
+const COLS=Object.keys(SCHEMA);
+const D={};COLS.forEach(c=>D[c]=[]);
+let filt='Todas',q='',unsubs=[];
+const loaded=new Set();
+
+function route(){
+ const h=(location.hash||'#prospeccao').slice(1);
+ const v=['prospeccao','agenda','financeiro','producao','repertorio'].includes(h)?h:'prospeccao';
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ return v;
+}
+function render(){
+ const v=route();
+ if(loaded.size<COLS.length)return;
+ kpis();
+ $('#status').style.display='none';
+ $('#view').innerHTML=({prospeccao:vCasas,agenda:vShows,financeiro:vFin,producao:vProd,repertorio:vRep})[v]();
+}
+function fin(){
+ const inv=D.despesas.reduce((a,x)=>a+(+x.valor||0),0);
+ const R=D.shows.filter(s=>s.status==='Realizado'&&+s.retido>0);
+ const rec=R.reduce((a,x)=>a+(+x.retido||0),0);
+ return {inv,rec,saldo:Math.max(inv-rec,0),media:R.length?rec/R.length:0,n:R.length};
+}
+function kpis(){
+ const late=c=>c.proximo&&c.proximo<=today&&!['Fechado','Recusou'].includes(c.status);
+ $('#kFu').textContent=D.casas.filter(late).length;
+ $('#kAg').textContent=D.casas.filter(c=>c.status==='Aguardando resposta').length;
+ const nx=D.shows.filter(s=>s.status==='Marcado'&&s.data>=today).sort((a,b)=>a.data<b.data?-1:1)[0];
+ $('#kSh').textContent=nx?br(nx.data).slice(0,5):'Nenhum';
+ $('#kShL').textContent=nx?'próximo show · '+(nx.local||''):'próximo show marcado';
+ const f=fin();
+ $('#kSa').textContent=brl(f.saldo);
+ $('#kSaL').textContent=f.saldo?'falta recuperar de '+brl(f.inv):'investimento recuperado';
+ $('#kBar').style.width=(f.inv?Math.min(100,f.rec/f.inv*100):0)+'%';
+}
+const isLate=c=>c.proximo&&c.proximo<=today&&!['Fechado','Recusou'].includes(c.status);
+function vCasas(){
+ const opts=['Todas','Follow-up vencido',...STATUS];
+ const cnt=o=>o==='Todas'?D.casas.length:o==='Follow-up vencido'?D.casas.filter(isLate).length:D.casas.filter(c=>c.status===o).length;
+ let L=D.casas.slice();
+ if(filt==='Follow-up vencido')L=L.filter(isLate);else if(filt!=='Todas')L=L.filter(c=>c.status===filt);
+ const rank=c=>['Fechado','Recusou'].includes(c.status)?'9':(c.proximo||'8');
+ L.sort((a,b)=>rank(a)<rank(b)?-1:rank(a)>rank(b)?1:(a.nome||'').localeCompare(b.nome||''));
+ return `<div class="top"><h2>Prospecção</h2><button class="btn" data-new="casas">+ Nova casa</button></div>
+ <div class="chips">${opts.map(o=>`<button class="chip" data-f="${esc(o)}" aria-pressed="${o===filt}">${esc(o)} <span class="meta">${cnt(o)}</span></button>`).join('')}</div>
+ <div class="list">${L.map(c=>{const late=isLate(c);return `<div class="card${late?' late':''}">
+ <div class="row"><span class="name">${esc(c.nome)}</span><span class="badge b-${bcls(c.status)}">${esc(c.status)}</span></div>
+ <div class="meta">${esc(c.cidade)} · ${esc(c.canal)}${c.contato?' · '+esc(c.contato):''}</div>
+ <div class="meta">Último contato: ${br(c.ultimo)} · Próximo follow-up: <b style="color:${late?'var(--warn)':'inherit'}">${br(c.proximo)}</b></div>
+ ${c.notas?`<p class="notes">${esc(c.notas)}</p>`:''}
+ <div class="acts"><button class="ghost" data-hoje="${esc(c.id)}">Contatei hoje</button><button class="ghost" data-ed="casas/${esc(c.id)}">Editar</button></div></div>`}).join('')||'<div class="empty">Nenhuma casa neste filtro.</div>'}</div>`;
+}
+function vShows(){
+ const S=D.shows.slice().sort((a,b)=>(b.data||'')<(a.data||'')?-1:1);
+ const fut=S.filter(s=>s.status==='Marcado').reverse(),pas=S.filter(s=>s.status!=='Marcado');
+ const ano=new Date().getFullYear()+'';
+ const feitos=pas.filter(s=>s.status==='Realizado'&&(s.data||'').startsWith(ano)).length;
+ const row=s=>`<div class="card"><div class="row"><span class="name">${esc(s.local)||'Local não informado'}</span><span class="money">${+s.cache?brl(s.cache):''}</span></div>
+ <div class="meta">${br(s.data)}${s.cidade?' · '+esc(s.cidade):''} · ${esc(s.status)}${+s.retido?' · retido '+brl(s.retido):''}</div>
+ ${s.notas?`<p class="notes">${esc(s.notas)}</p>`:''}<div class="acts"><button class="ghost" data-ed="shows/${esc(s.id)}">Editar</button></div></div>`;
+ return `<div class="top"><h2>Agenda</h2><button class="btn" data-new="shows">+ Novo show</button></div>
+ <div class="big"><div class="card"><span class="meta">Shows realizados em ${ano}</span><b>${feitos}</b></div><div class="card"><span class="meta">Marcados</span><b>${fut.length}</b></div></div>
+ <div class="sec">Marcados (${fut.length})</div><div class="list">${fut.map(row).join('')||'<div class="empty">Nenhum show marcado.</div>'}</div>
+ <div class="sec">Histórico (${pas.length})</div><div class="list">${pas.map(row).join('')}</div>`;
+}
+function vFin(){
+ const f=fin(),pct=f.inv?Math.min(100,f.rec/f.inv*100):0;
+ const faltam=f.media&&f.saldo?Math.ceil(f.saldo/f.media):0;
+ const R=D.shows.filter(s=>s.status==='Realizado'&&+s.retido>0).sort((a,b)=>(b.data||'')<(a.data||'')?-1:1);
+ return `<div class="top"><h2>Financeiro</h2><button class="btn" data-new="despesas">+ Nova despesa</button></div>
+ <div class="big"><div class="card"><span class="meta">Investido</span><b>${brl(f.inv)}</b></div><div class="card"><span class="meta">Recuperado</span><b>${brl(f.rec)}</b></div><div class="card"><span class="meta">Saldo a recuperar</span><b style="color:var(--acc)">${brl(f.saldo)}</b></div></div>
+ <div class="card"><div class="prog"><i style="width:${pct}%"></i></div><div class="meta">${pct.toFixed(0)}% recuperado${faltam?` · na média de ${brl(f.media)} retidos por show, faltam cerca de ${faltam} shows`:''}</div>
+ <p class="notes">Neste primeiro acordo não há comissão do empresário: parte do cachê de cada show fica retida só para pagar o investimento. O restante é da Diana.</p></div>
+ <div class="sec">Despesas do projeto</div><div class="list">${D.despesas.map(d=>`<div class="card"><div class="row"><span class="name">${esc(d.item)}</span><span class="money">${brl(d.valor)}</span></div><div class="meta">${br(d.data)}${d.notas?' · '+esc(d.notas):''}</div><div class="acts"><button class="ghost" data-ed="despesas/${esc(d.id)}">Editar</button></div></div>`).join('')}</div>
+ <div class="sec">Retenções por show (${f.n})</div><div class="list">${R.map(s=>`<div class="card"><div class="row"><span>${br(s.data)} · ${esc(s.local)||'Local não informado'}</span><span class="money">${brl(s.retido)}</span></div></div>`).join('')||'<div class="empty">Nenhuma retenção registrada.</div>'}</div>`;
+}
+function vProd(){
+ const P=D.producao.slice().sort((a,b)=>(a.inicio||'')<(b.inicio||'')?-1:1);
+ return `<div class="top"><h2>Produção</h2><button class="btn" data-new="producao">+ Nova faixa</button></div>
+ <div class="list">${P.map(p=>{const i=Math.max(0,ETAPAS.indexOf(p.etapa));return `<div class="card"><div class="row"><span class="name">${esc(p.titulo)}</span><span class="badge">${esc(p.etapa)}</span></div>
+ <div class="meta">Início ${br(p.inicio)}${p.lancamento?' · lançamento previsto '+br(p.lancamento):''}</div>
+ <div class="steps">${ETAPAS.map((e,k)=>`<span class="${k<i?'done':k===i?'now':''}">${esc(e)}</span>`).join('')}</div>
+ ${p.notas?`<p class="notes">${esc(p.notas)}</p>`:''}<div class="acts"><button class="ghost" data-av="${esc(p.id)}">Avançar etapa</button><button class="ghost" data-ed="producao/${esc(p.id)}">Editar</button></div></div>`}).join('')||'<div class="empty">Nenhuma faixa em produção.</div>'}</div>`;
+}
+function vRep(){
+ const M=D.musicas.filter(m=>!q||((m.titulo||'')+' '+(m.artista||'')).toLowerCase().includes(q.toLowerCase()));
+ const pr=D.musicas.filter(m=>m.status==='Pronta').length;
+ const grp=(sec,st)=>{const L=M.filter(m=>m.secao===sec&&m.status===st).sort((a,b)=>(a.titulo||'').localeCompare(b.titulo||''));return L.length?`<div class="sec">${sec} · ${st==='Pronta'?'prontas':'a preparar'} (${L.length})</div>`+L.map(m=>`<div class="song"><button class="t${m.status==='Pronta'?' on':''}" data-tg="${esc(m.id)}" aria-label="Marcar ${esc(m.titulo)} como ${m.status==='Pronta'?'a preparar':'pronta'}">${m.status==='Pronta'?'✓':''}</button><div><b>${esc(m.titulo)}</b><div class="meta">${esc(m.artista)||'—'}</div></div><button class="e" data-ed="musicas/${esc(m.id)}">Editar</button></div>`).join(''):''};
+ return `<div class="top"><h2>Repertório</h2><button class="btn" data-new="musicas">+ Nova música</button></div>
+ <div class="card" style="margin-bottom:12px"><b>${pr}</b> de ${D.musicas.length} músicas prontas para voz e violão<div class="prog"><i style="width:${D.musicas.length?pr/D.musicas.length*100:0}%"></i></div><span class="meta">Toque no círculo para marcar uma música como pronta.</span></div>
+ <input class="search" id="q" placeholder="Buscar música ou artista" value="${esc(q)}">
+ ${grp('Internacional','Pronta')}${grp('Nacional','Pronta')}${grp('Internacional','A preparar')}${grp('Nacional','A preparar')}`;
+}
+
+let cur=null;
+function openForm(col,id){
+ const sc=SCHEMA[col],rec=id?D[col].find(x=>x.id===id)||{}:{};
+ const def={casas:{status:'A contatar',cidade:'Limeira',canal:'WhatsApp'},shows:{status:'Marcado',data:today},despesas:{data:today},producao:{etapa:'Pré-produção',inicio:today},musicas:{secao:'Internacional',status:'A preparar'}}[col];
+ const v=id?rec:def;cur={col,id};
+ $('#fm').innerHTML=`<h2>${id?'Editar':'Nova'} ${sc.t}</h2>`+sc.f.map(([k,l,t,o])=>{const val=v[k]??'';
+  const ctl=t==='select'?`<select name="${k}">${o.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select>`:t==='textarea'?`<textarea name="${k}">${esc(val)}</textarea>`:`<input name="${k}" type="${t}"${t==='number'?' step="0.01" inputmode="decimal"':''} value="${esc(val)}">`;
+  return `<label>${l}${ctl}</label>`}).join('')+
+  `<div class="acts">${id?'<button type="button" class="del" id="del">Excluir</button>':'<span></span>'}<span style="display:flex;gap:8px"><button type="button" class="ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></span></div>`;
+ $('#ov').classList.add('open');
+}
+function close(){$('#ov').classList.remove('open');cur=null}
+function err(e){$('#status').style.display='block';$('#status').textContent='Não foi possível salvar: '+(e.message||e)}
+const save=(col,id,data)=>setDoc(doc(fs,col,id),data).catch(err);
+$('#fm').addEventListener('submit',e=>{
+ e.preventDefault();if(!cur)return;
+ const sc=SCHEMA[cur.col],fd=new FormData($('#fm')),o={};
+ sc.f.forEach(([k,,t])=>{const x=fd.get(k)??'';o[k]=t==='number'?(x===''?0:Number(String(x).replace(',','.'))):String(x).trim()});
+ const id=cur.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ save(cur.col,id,o);close();
+});
+$('#fm').addEventListener('click',e=>{
+ if(e.target.id==='cancel')close();
+ if(e.target.id==='del'){
+  if(e.target.dataset.sure){const {col,id}=cur;close();deleteDoc(doc(fs,col,id)).catch(err)}
+  else{e.target.dataset.sure='1';e.target.textContent='Confirmar exclusão'}
+ }
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#view').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){filt=b.dataset.f;render()}
+ if(b.dataset.new)openForm(b.dataset.new);
+ if(b.dataset.ed){const [c,i]=b.dataset.ed.split('/');openForm(c,i)}
+ if(b.dataset.hoje){const c=D.casas.find(x=>x.id===b.dataset.hoje);if(c){const {id,...r}=c;save('casas',id,{...r,ultimo:today,proximo:addDays(today,14),status:r.status==='A contatar'?'Aguardando resposta':r.status})}}
+ if(b.dataset.tg){const m=D.musicas.find(x=>x.id===b.dataset.tg);if(m){const {id,...r}=m;save('musicas',id,{...r,status:r.status==='Pronta'?'A preparar':'Pronta'})}}
+ if(b.dataset.av){const p=D.producao.find(x=>x.id===b.dataset.av);if(p){const {id,...r}=p;const i=ETAPAS.indexOf(r.etapa);if(i<ETAPAS.length-1)save('producao',id,{...r,etapa:ETAPAS[i+1]})}}
+});
+$('#view').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+window.addEventListener('hashchange',render);
+route();
+
+$('#entrar').addEventListener('click',()=>{const pr=new GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});signInWithPopup(auth,pr).catch(e=>{if(e.code==='auth/popup-blocked')signInWithRedirect(auth,pr);else{$('#status').style.display='block';$('#status').textContent='Não foi possível entrar: '+e.message}})});
+$('#sair').addEventListener('click',()=>signOut(auth));
+
+onAuthStateChanged(auth,u=>{
+ unsubs.forEach(f=>f());unsubs=[];loaded.clear();COLS.forEach(c=>D[c]=[]);$('#view').innerHTML='';
+ if(!u){$('#login').style.display='block';$('#status').style.display='none';$('#sair').hidden=true;$('#who').textContent='';return}
+ $('#login').style.display='none';$('#sair').hidden=false;$('#who').textContent='· '+(u.email||'');
+ $('#status').style.display='block';$('#status').textContent='Carregando dados…';
+ const timer=setTimeout(()=>{if(loaded.size<COLS.length)$('#status').textContent='Os dados estão demorando para carregar. Verifique a conexão.'},10000);
+ COLS.forEach(col=>unsubs.push(onSnapshot(collection(fs,col),snap=>{
+  D[col]=snap.docs.map(d=>({id:d.id,...d.data()}));loaded.add(col);if(loaded.size===COLS.length)clearTimeout(timer);render();
+ },e=>{clearTimeout(timer);$('#status').style.display='block';$('#status').textContent=e.code==='permission-denied'?'Esta conta ('+u.email+') não tem acesso ao painel. Clique em Sair e entre com a conta autorizada.':'Erro ao carregar: '+e.message})));
+ // usado uma vez para importar os dados iniciais (não ficam no código)
+ window.importarDados=async dados=>{const b=writeBatch(fs);let n=0;for(const [col,docs] of Object.entries(dados))for(const [id,d] of Object.entries(docs)){b.set(doc(fs,col,id),d);n++}await b.commit();return n};
+});
+</script>
+</body>
+</html>
