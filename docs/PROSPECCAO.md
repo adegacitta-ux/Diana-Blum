@@ -74,3 +74,12 @@ Casas confirmadas para começar: Stout Burger Limeira, O Escritório Chopp Bar, 
 
 ## Abordagem das 7 casas
 Mensagens personalizadas por casa preparadas em 14/12/2026, prontas para o Ronan enviar pelo canal que já usa com cada casa. Registrar aqui o resultado de cada abordagem.
+
+## Correção da lista e filtros obrigatórios — 14/12/2026
+A lista das 7 casas tinha erro: Spot Urbano é de Santana, São Paulo/SP, e Américo Bar é de Campo Grande/MS. Stout Burger Limeira não teve música às quartas confirmada; Butiquim Salve Jorge é casa pequena de karaokê com sinais de sertanejo/pagode. Sólidas para abordar já: O Escritório Chopp Bar e Choperia Estância, em Limeira, e On The Beach Espetaria, em Americana.
+Filtros obrigatórios antes de qualquer abordagem:
+1. Cidade conferida no perfil da casa, dentro da região atendida.
+2. Música ao vivo regular confirmada nos posts recentes, não só na bio.
+3. Repertório compatível com MPB, Pop, Jazz e Rock Acústico; fora casa só de sertanejo, pagode, funk ou balada.
+4. Dia alternativo real para o pocket show, com a casa aberta nesse dia.
+5. Nunca abordar sem conhecer o espaço, para o dono não pensar que o contato é genérico.
