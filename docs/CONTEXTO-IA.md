@@ -97,19 +97,41 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 
 ## 6. Estado confirmado do GitHub em 14/12/2026
 
-### Main
-- PR #4 — **mesclado**: [Adiciona acompanhamento das metas de janeiro de 2027](https://github.com/adegacitta-ux/Diana-Blum/pull/4).
-- Commit de merge confirmado: `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
-- A aba Metas de janeiro está integrada à `main`. Isso não significa que a validação funcional com Firebase foi concluída.
+### PRs e integração
+- PR #4 — mesclado: metas de janeiro.
+- PRs #5 e #6 — fechados sem merge; as funcionalidades foram consolidadas no PR #12.
+- PR #7 — mesclado: melhorias de conversão do EPK.
+- PRs #9, #10 e #11 — mesclados: contexto central, consolidação documental e melhorias do EPK.
+- PR #12 — mesclado: evidências das duas lives e dos dois Reels, indicadores baseados em links registrados, card de seguidores e leitura de `data/instagram-seguidores.json`.
+- PR #13 — mesclado: atualização documental após o PR #12.
+- PR #14 — mesclado: plano de dezembro/janeiro e registro das ações de 14/12.
+- PR #15 — mesclado: kit do contratante em PDF e download no EPK.
+- PR #16 — fechado sem merge. O arquivo `site/index.html` existe na `main`, mas a documentação deve esclarecer qual commit/alteração o introduziu; não afirmar que o PR #16 foi mesclado.
+- PR #17 — mesclado: registro da prospecção de Rafa Stuart em `docs/PROSPECCAO.md`.
+- PR #3 — permanece aberto em rascunho; integração de feed via Instagram Graph API depende de credenciais, validação e decisão específica. Não confundir com a leitura semanal de seguidores pelo JSON.
+- PR #8 — fechado como duplicado do PR #9.
 
-### Integração das metas — PR #12
-- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12). Branch: `feature/metas-integradas-2027`. Consolida os campos de links/datas dos dois Reels e das duas lives, os indicadores baseados em evidências, o card de seguidores e a leitura de `data/instagram-seguidores.json`.
-- A leitura de seguidores é automática pelo JSON atualizado semanalmente pelo Muse. Se o JSON não carregar, o painel exibe `instagram_seguidores` como campo manual de reserva.
-- Links e datas são salvos como texto; indicadores numéricos permanecem numéricos no documento Firestore `metas/2027-01`.
-- O usuário informou que os testes funcionais no painel estão funcionando. A revisão de código confirmou o caminho de leitura do JSON e o fluxo de salvamento. A sessão autenticada no Firebase e as regras Firestore não foram auditadas por esta integração; conferir novamente após a publicação.
-- PRs #5 e #6 permanecem abertos como origem histórica das alterações e só devem ser fechados como substituídos após o merge do PR #12.
+### Funcionalidade de metas e limites de validação
+- A `main` contém os campos de links/datas das duas lives e dos dois Reels, indicadores baseados em evidências e card de seguidores.
+- A leitura de seguidores usa `data/instagram-seguidores.json`, atualizado semanalmente por rotina externa/Muse; não é leitura em tempo real nem integração direta com a API do Instagram.
+- Se o JSON não carregar, o painel usa `instagram_seguidores` como reserva manual no documento `metas/2027-01`.
+- Em 14/12/2026, o JSON registra 886 seguidores e 26 posts.
+- O usuário informou que os testes funcionais no painel estavam funcionando, mas a sessão autenticada real, as regras Firestore e as permissões não foram auditadas nesta integração.
+- A revisão estática identificou pontos a validar: regras Firestore não versionadas; ausência de allowlist explícita no frontend; função global `window.importarDados`; formulário que fecha sem aguardar confirmação de gravação; listeners que carregam coleções inteiras.
+- A publicação efetiva no GitHub Pages não foi comprovada nesta análise. Conteúdo na `main` não é prova de deployment nem de funcionamento em navegador.
 
-Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
+### Prévia de site
+- `site/index.html` está na `main` como prévia com `noindex,nofollow`; o EPK principal continua em `index.html`.
+- A prévia não deve substituir o EPK sem teste mobile, vídeo, imagens, dados, acessibilidade e conversão.
+- A origem da inclusão do arquivo na `main` precisa ser reconciliada com o PR #16, que está fechado sem merge.
+
+### Análise crítica
+- Relatório completo: [docs/ANALISE-CRITICA-2026-12-14.md](ANALISE-CRITICA-2026-12-14.md).
+- PR #19 — [Análise crítica integral e correção do contexto](https://github.com/adegacitta-ux/Diana-Blum/pull/19), aberto para revisão; inclui este relatório e a sincronização de `CONTEXTO-IA.md`/`CLAUDE.md`.
+- Prioridade P0: segurança/Firestore, confirmação de gravação, função de importação, validação do Pages e correção documental.
+- Prioridade P1: funil comercial e propostas rastreáveis.
+- Prioridade P2: rider, materiais artísticos, conteúdo e métricas de audiência.
+- Prioridade P3: otimização financeira, desempenho e automações.
 
 ## 7. Regras de trabalho para qualquer IA
 
@@ -142,8 +164,8 @@ Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir,
 - `index.html` é a página para contratantes: SEO local, Open Graph, schema.org, GA4, vídeos do YouTube, formatos de contratação, repertório, galeria, seção Instagram, canais, CTA de WhatsApp para o Ronan e formulário Formspree.
 - Nunca publicar depoimento fictício ou placeholder ("Nome do Cliente"). A seção de depoimentos só volta com depoimentos reais, com nome e tipo de evento.
 - Não inventar preço, cachê, casa onde ela tocou, número de shows ou resultado. Sem dado confirmado, deixar a decisão aberta para o Ronan.
-- PR #7 (aberto em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
-- PR #3 (rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
+- PR #7 (mesclado em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
+- PR #3 (aberto em rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
 - PR #8 foi fechado como duplicado do PR #9; o conteúdo único dele foi incorporado neste documento. PR #9 criou este contexto central e já foi mesclado.
 
 ## 10. Plano dezembro/2026 a janeiro/2027 e registro de ações
@@ -173,4 +195,5 @@ Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registr
 - Referência de EPK indicada pelo Ronan em 14/12/2026: Bandzoogle, templates por objetivo; para a Diana vale o modelo de booking (citação real no topo, bio, fotos em alta para baixar, música, vídeo, rider/stage plot e contato). Bio curta copiável adicionada ao EPK; faltam citação real, áudio de amostra e rider confirmados.
 - Referência visual indicada pelo Ronan em 14/12/2026: site da Becca Bartlett (Bandzoogle) — bio com história e prova, ouvir na página, imprensa com fonte, galeria ampla. Aplicado ao EPK: bio reescrita com história e seção Trajetória com marcos reais; sem copiar prêmios ou fatos que não são da Diana.
 - Prospecção registrada em 14/12/2026: Rafa Stuart respondeu no WhatsApp Business (12h01) que a agenda da casa está comprometida com músicos fixos. Retorno negativo por agenda, porta aberta para data avulsa/substituição. Detalhe e próximos passos em `docs/PROSPECCAO.md`; resposta de agradecimento pronta para o Ronan enviar, não enviada automaticamente.
-- Prévia de site em modelo de artista mergeada em 14/12/2026 em `site/index.html` (referência ankerichards.com indicada pelo Ronan), publicada em https://adegacitta-ux.github.io/Diana-Blum/site/ com noindex; EPK atual segue como página principal até decisão do Ronan. PR #16 fechado por conflito de registro e substituído.
+- Prévia de site em modelo de artista em `site/index.html`, marcada com noindex; o arquivo está na main, mas o PR #16 foi fechado sem merge. A origem exata da inclusão deve ser reconciliada. O EPK atual segue como página principal até decisão do Ronan.
+
