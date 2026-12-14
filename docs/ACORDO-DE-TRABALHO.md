@@ -34,3 +34,14 @@ Ronan Citta ______________________   Diana Ribeiro Blum ______________________
 ## Valores definidos em 14/12/2026
 - Cachê padrão: R$ 300 por apresentação.
 - Primeira apresentação em casa nova, para conhecer o trabalho: R$ 250.
+
+
+## Direção estratégica da parceria — definida em 14/12/2026
+
+- **Objetivo principal de Ronan:** desenvolver a carreira artística de Diana Blum.
+- **Modelo de relação:** profissional.
+- A prioridade é construir uma carreira artística consistente, com posicionamento, qualidade de apresentação, público, agenda e sustentabilidade financeira. Receita é necessária para sustentar a carreira, mas não substitui o objetivo artístico.
+- O papel de Ronan é o de empresário: prospecção, negociação, organização comercial e acompanhamento. O papel de Diana é o de artista: decisões e execução artística, repertório, preparação e presença pública.
+- As decisões que afetem posicionamento artístico, agenda, compromissos, preços e condições da parceria devem ser conversadas e registradas pelos dois.
+- A relação profissional deve manter limites claros: respeito à autonomia artística, comunicação objetiva, responsabilidades combinadas e revisão de resultados sem cobranças pessoais ou presunção de intenção.
+- Esta definição registra a direção desejada por Ronan; não representa, por si só, aceite formal da Diana. O acordo completo depende de revisão e concordância de ambos.
