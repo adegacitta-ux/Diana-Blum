@@ -29,3 +29,8 @@ Rascunho de uma página, 14/12/2026. Vale de dezembro/2026 a 31/01/2027 e é rev
 Aceite dos dois por e-mail ou WhatsApp já vale como combinado. Assinaturas, se quiserem formalizar:
 
 Ronan Citta ______________________   Diana Ribeiro Blum ______________________
+
+
+## Valores definidos em 14/12/2026
+- Cachê padrão: R$ 300 por apresentação.
+- Primeira apresentação em casa nova, para conhecer o trabalho: R$ 250.
