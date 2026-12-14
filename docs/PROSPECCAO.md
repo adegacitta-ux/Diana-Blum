@@ -45,3 +45,20 @@ Fora pelo filtro:
 - Bella Napoles — é de Caldas Novas-GO, fora da região.
 - Cabana do Sol — restaurante no Maranhão, fora da região.
 - Vibes Americana — pista/balada alternativa, não é ambiente de voz e violão.
+
+## Música ao vivo conferida nos posts — 14/12/2026
+Regra do Ronan: só abordar casa que já tem música ao vivo, para o dono não pensar que o contato nem conhece o espaço.
+Confirmadas com programação regular:
+- O Escritório Chopp Bar, Limeira — rock/pop rock toda semana, couvert.
+- Stout Burger Limeira — voz e violão/pop rock às quartas, agenda de dezembro publicada. Perfil direto para a Diana.
+- Spot Urbano — música ao vivo sexta e sábado, agenda mensal.
+- On The Beach Espetaria, Americana — música ao vivo todos os dias em dezembro.
+- Américo Bar — programação semanal de shows.
+- Butiquim Salve Jorge — agenda de shows, domingos de show.
+- Choperia Estância — agenda semanal publicada.
+Fora ou sem confirmação:
+- Pesqueiro do Lelê — tem show, mas sertanejo; fora pelo filtro.
+- AABB Limeira — clube/eventos, sem agenda musical regular nos posts recentes; só evento pontual.
+- Bluesteco Bar — música ao vivo citada, mas posts recentes parados desde agosto; confirmar antes.
+- Édem Americana — samba/eventos pontuais, sem agenda regular confirmada.
+- O Pirata Bar — posts sem legenda, não deu para confirmar; verificar antes de abordar.
