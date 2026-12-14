@@ -2,7 +2,7 @@
 
 > **Leia este documento antes de qualquer tarefa neste repositório.** Ele complementa o `CLAUDE.md` e funciona como registro operacional compartilhado entre ChatGPT, Claude, Codex e outras IAs. Atualize-o quando decisões, escopo, estado de PRs ou regras de negócio mudarem.
 
-**Última revisão:** 14/12/2026 — PR #12 integrado à main  
+**Última revisão:** 14/12/2026 — integração consolidada no PR #12  
 **Repositório:** `adegacitta-ux/Diana-Blum`  
 **Branch de produção:** `main`
 
@@ -102,16 +102,14 @@ As funcionalidades de metas de janeiro gravam no mesmo documento `metas/2027-01`
 - Commit de merge confirmado: `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
 - A aba Metas de janeiro está integrada à `main`. Isso não significa que a validação funcional com Firebase foi concluída.
 
-### Integração das metas — concluída
-- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12): **mesclado em `main`** em 14/12/2026.
-- Commit de merge/squash: `b30b940c82e21b169da3aac4cf94d9fc5f014c3e`.
-- O painel agora reúne links e datas dos 2 Reels e das 2 lives, links para abrir evidências e indicadores de conclusão baseados em links registrados.
-- O card de seguidores lê `data/instagram-seguidores.json`, mostra a meta de 1.000 e a data da atualização. Se a leitura automática não estiver disponível, aparece `instagram_seguidores` como campo manual de reserva.
-- Links/datas são salvos como texto e indicadores numéricos como números no documento Firestore `metas/2027-01`.
-- O usuário informou que os testes funcionais no painel estão funcionando. A revisão do código confirmou os caminhos de leitura e salvamento; esta integração não executou uma sessão autenticada real no Firebase nem auditou as regras do Firestore.
-- PR #5 e PR #6 foram **fechados sem merge**, pois suas alterações foram substituídas pela integração consolidada no PR #12.
+### Integração das metas — PR #12
+- PR #12 — [Integra evidências das metas e acompanhamento de seguidores](https://github.com/adegacitta-ux/Diana-Blum/pull/12). Branch: `feature/metas-integradas-2027`. Consolida os campos de links/datas dos dois Reels e das duas lives, os indicadores baseados em evidências, o card de seguidores e a leitura de `data/instagram-seguidores.json`.
+- A leitura de seguidores é automática pelo JSON atualizado semanalmente pelo Muse. Se o JSON não carregar, o painel exibe `instagram_seguidores` como campo manual de reserva.
+- Links e datas são salvos como texto; indicadores numéricos permanecem numéricos no documento Firestore `metas/2027-01`.
+- O usuário informou que os testes funcionais no painel estão funcionando. A revisão de código confirmou o caminho de leitura do JSON e o fluxo de salvamento. A sessão autenticada no Firebase e as regras Firestore não foram auditadas por esta integração; conferir novamente após a publicação.
+- PRs #5 e #6 permanecem abertos como origem histórica das alterações e só devem ser fechados como substituídos após o merge do PR #12.
 
-Antes de qualquer alteração futura, consulte o estado atual do GitHub; não reabra os PRs #5/#6 para reaplicar as mesmas mudanças.
+Os estados acima refletem a integração preparada em 14/12/2026. Antes de agir, consulte o GitHub para confirmar estado, base, head e diff atualizados.
 
 ## 7. Regras de trabalho para qualquer IA
 
@@ -147,3 +145,26 @@ Antes de qualquer alteração futura, consulte o estado atual do GitHub; não re
 - PR #7 (aberto em 14/12/2026): remove depoimentos fictícios, adiciona botão "Pedir orçamento" por formato abrindo o WhatsApp com mensagem pronta (data, cidade, tipo de evento, nº de convidados, clique rastreado no GA4) e aponta os cards da seção Instagram para posts e Reels reais.
 - PR #3 (rascunho): integração com Instagram Graph API, Action diária gravando `data/instagram-feed.json`. Depende de token da conta da Diana como secret e de validação; não presumir que está ativo.
 - PR #8 foi fechado como duplicado do PR #9; o conteúdo único dele foi incorporado neste documento. PR #9 criou este contexto central e já foi mesclado.
+
+## 10. Plano dezembro/2026 a janeiro/2027 e registro de ações
+
+Regra do Ronan (14/12/2026): tudo o que for feito neste projeto deve ser registrado aqui — decisões, entregas, PRs, merges, envios e pendências — sem esperar pedido.
+
+### Plano em 3 fases
+
+- Fase 1, até 28/12/2026, destravar a Live: Diana posta o Reel da campanha, troca a bio pelo EPK, 3 Reels por semana; Ronan divulga pelo @ronancitta e busca collabs locais. Meta: 950 seguidores em 28/12.
+- Fase 2, 29/12/2026 a 14/01/2027, bater 1.020 e abrir a agenda: primeira live marcada e prospecção de janeiro rodando (10 contatos, 10 follow-ups e 2 propostas por semana).
+- Fase 3, 15 a 31/01/2027, entregar janeiro: 2 shows, 2 lives, 2 Reels, comercial fechando em 40 contatos, 40 follow-ups e 8 propostas; coletar depoimentos reais de contratantes.
+- Ritmo semanal: segunda leitura de seguidores e revisão de indicadores; terça a sábado prospecção e conteúdo entre 18h e 21h; domingo descanso e registro de evidências.
+
+### Registro de 14/12/2026
+
+- Base verificada: @a.diana.blum com 886 seguidores e 26 posts; faltam 114 para a Live própria.
+- Plano dos 1.000 e roteiro do Reel enviados à Diana por DM do @ronancitta e por e-mail, prazo 28/12/2026; compromisso na agenda do Ronan em 28/12 às 18h com Diana convidada.
+- Monitoramento semanal de seguidores criado (segundas, cerca de 10h) com preenchimento automático de `data/instagram-seguidores.json` via token limitado a este repositório.
+- PR #6 criado pelo Codex (seguidores na aba Metas) e complementado pelo Muse para o painel ler o JSON automático; aguardando validação no Firestore.
+- PR #7 mergeado: EPK sem depoimentos fictícios, orçamento por formato no WhatsApp, links reais do Instagram e polimento visual com barra fixa de orçamento no celular.
+- PR #8 fechado como duplicado; PR #9 mergeado criando este contexto central; PR #10 mergeado incorporando o conteúdo único do #8.
+- PR #11 mergeado: padrões de kits profissionais no EPK — prova em números, agenda de janeiro, material para divulgação e seguidores dinâmicos.
+- Convite para a Diana usar o Muse e conectar os assistentes enviado por DM do @ronancitta.
+- Pendentes: validação dos PRs #5 e #6 no Firestore; PR #3 em rascunho aguardando token da Diana; confirmar Spotify e rider técnico dela; definir faixa de cachê por formato; resposta da Diana até 28/12.
