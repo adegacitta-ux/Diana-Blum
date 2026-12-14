@@ -66,7 +66,7 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 
 - Em 14/12/2026, o perfil `@a.diana.blum` tinha 886 seguidores. A meta mínima para Live própria é 1.000 seguidores com conta pública; meta de segurança: 1.020.
 - Plano enviado à Diana por DM de `@ronancitta` e por e-mail em 14/12/2026. Prazo de duas semanas, até 28/12/2026, para responder e publicar o Reel de lançamento (“eu preciso de 114 pessoas”).
-- O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A medição é automática semanal: o Muse grava `data/instagram-seguidores.json` e o PR #6 faz o painel ler esse arquivo, com campo manual como reserva.
+- O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; o PR #12, já mesclado, consolidou a leitura de `data/instagram-seguidores.json` pelo painel. A medição é automática semanal; se a leitura falhar, o campo manual `instagram_seguidores` em `metas/2027-01` funciona como reserva.
 - O trabalho de empresário é responsabilidade de Ronan. Não envolver Città Boteco nem contas do boteco, que também é da esposa; a alavanca pessoal definida é `@ronancitta`.
 
 ## Estado dos PRs — conferido na listagem completa do GitHub em 14/12/2026
