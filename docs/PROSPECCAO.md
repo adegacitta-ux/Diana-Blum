@@ -83,3 +83,8 @@ Filtros obrigatórios antes de qualquer abordagem:
 3. Repertório compatível com MPB, Pop, Jazz e Rock Acústico; fora casa só de sertanejo, pagode, funk ou balada.
 4. Dia alternativo real para o pocket show, com a casa aberta nesse dia.
 5. Nunca abordar sem conhecer o espaço, para o dono não pensar que o contato é genérico.
+
+## Busca ampliada na região — 14/12/2026
+- Quintalzinho Bar, Piracicaba — @quintalzinho.oficial — música ao vivo todos os dias em dezembro; passa no filtro, confirmar repertório dos dias de semana.
+- Cambará Gastrobar, Santa Bárbara d'Oeste — @cambaragastrobar — gastrobar com evento musical; confirmar agenda regular antes de abordar.
+- Barley's Piracicaba — @barleys_piracicaba — tap house e parrilla; música citada em evento, sem agenda regular confirmada; segurar.
