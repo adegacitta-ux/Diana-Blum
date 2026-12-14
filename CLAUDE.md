@@ -69,8 +69,9 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A medição é automática semanal: o Muse grava `data/instagram-seguidores.json` e o PR #6 faz o painel ler esse arquivo, com campo manual como reserva.
 - O trabalho de empresário é responsabilidade de Ronan. Não envolver Città Boteco nem contas do boteco, que também é da esposa; a alavanca pessoal definida é `@ronancitta`.
 
-## Estado dos PRs — conferido no GitHub em 14/12/2026 (`gh pr list --state all`)
+## Estado dos PRs — conferido na listagem completa do GitHub em 14/12/2026
 
+- PR #22 — aberto: correção da consistência dos registros de 14/12/2026 (esta branch).
 - PR #21 — aberto: direção estratégica da parceria profissional.
 - PR #20 — aberto: acompanhamento objetivo da parceria e evolução.
 - PR #19 — aberto: análise crítica e correção de contexto.
