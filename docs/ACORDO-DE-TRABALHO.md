@@ -45,3 +45,9 @@ Ronan Citta ______________________   Diana Ribeiro Blum ______________________
 - As decisões que afetem posicionamento artístico, agenda, compromissos, preços e condições da parceria devem ser conversadas e registradas pelos dois.
 - A relação profissional deve manter limites claros: respeito à autonomia artística, comunicação objetiva, responsabilidades combinadas e revisão de resultados sem cobranças pessoais ou presunção de intenção.
 - Esta definição registra a direção desejada por Ronan; não representa, por si só, aceite formal da Diana. O acordo completo depende de revisão e concordância de ambos.
+
+## Meta financeira e ritmo de crescimento — decisão de Ronan em 14/12/2026
+
+- Meta de renda mensal para os próximos seis meses: **ainda indefinida**. Não estabelecer valor presumido nem tratar ausência de meta como falta de ambição; definir após observar custos, cachês, demanda e resultados reais.
+- Ritmo desejado por Ronan: **crescimento gradual**, priorizando qualidade artística, consistência e sustentabilidade da agenda.
+- Esta é uma decisão individual de Ronan para orientar o planejamento. Está **pendente de alinhamento e concordância de Diana**; não constitui acordo bilateral nem altera responsabilidades ou condições financeiras já combinadas.
