@@ -50,3 +50,15 @@ Criado em 14/12/2026 a partir da análise crítica em `docs/ANALISE-E-EVOLUCAO.m
 - Segunda: leitura de seguidores, evolução da análise e revisão dos indicadores.
 - Terça a sábado: prospecção e conteúdo entre 18h e 21h.
 - Domingo: descanso e registro de evidências.
+
+
+## Direção que orienta o plano — 14/12/2026
+
+Ronan definiu que o objetivo principal da parceria é **desenvolver a carreira artística de Diana Blum**, em uma relação **profissional**.
+
+Consequências para as decisões:
+- Priorizar evolução artística e posicionamento, junto com agenda e sustentabilidade financeira.
+- Não tratar o projeto como negócio de ferramentas, nem medir sucesso apenas por seguidores ou faturamento.
+- Preservar a autonomia artística da Diana e a responsabilidade comercial de Ronan.
+- Decisões relevantes sobre posicionamento, agenda, cachês e condições da parceria devem ser discutidas e registradas.
+- Acordos só serão considerados mútuos depois da concordância explícita dos dois.
