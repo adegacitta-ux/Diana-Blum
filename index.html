@@ -923,6 +923,12 @@
       <p>Com presença marcante e sensibilidade na interpretação, Diana transforma cada apresentação em uma experiência sonora sofisticada — a trilha perfeita para ambientes que valorizam qualidade e autenticidade.</p>
       <p>Diana Blum atua em São Paulo capital, Limeira, Americana, Campinas, Piracicaba, Rio Claro, Santa Bárbara d'Oeste, Araras e região, levando música ao vivo para eventos corporativos, restaurantes, wine bars, casamentos e celebrações especiais.</p>
     </div>
+    <div class="card" style="margin-top:28px;background:#fff;border:1px solid var(--parchment-line);border-radius:14px;padding:22px">
+      <h3 style="color:var(--wine-deep);margin-bottom:10px">Bio curta para divulgação</h3>
+      <p id="bio-curta" style="font-size:15px;line-height:1.65">Diana Blum é cantora e compositora de Limeira/SP. Com repertório de MPB, Pop, Jazz e Rock Acústico em versões intimistas, se apresenta em restaurantes, wine bars, casamentos e eventos corporativos em Limeira, Campinas, Americana, Piracicaba, São Paulo capital e região, em formatos de voz e violão ou voz e playback.</p>
+      <button class="btn btn-primary" type="button" id="copiar-bio" style="margin-top:16px">Copiar bio</button>
+      <span id="bio-copiada" class="meta" style="margin-left:10px"></span>
+    </div>
     <div class="tags">
       <span class="tag">MPB</span>
       <span class="tag">Pop</span>
@@ -1233,6 +1239,13 @@
 
   // Initialize all WhatsApp links
   document.addEventListener('DOMContentLoaded', function() {
+    const copiarBio = document.getElementById('copiar-bio');
+    if (copiarBio) copiarBio.addEventListener('click', async () => {
+      const texto = document.getElementById('bio-curta').textContent.trim();
+      try { await navigator.clipboard.writeText(texto); document.getElementById('bio-copiada').textContent = 'Bio copiada.'; }
+      catch (e) { document.getElementById('bio-copiada').textContent = 'Selecione o texto e copie manualmente.'; }
+      trackConversion('click_copiar_bio');
+    });
     fetch('data/instagram-seguidores.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
       if (d && Number.isFinite(Number(d.followers))) {
         const el = document.getElementById('stat-seguidores');
