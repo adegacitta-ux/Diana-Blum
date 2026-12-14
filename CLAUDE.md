@@ -1,8 +1,6 @@
 # Contexto do projeto — Diana Blum
 
-> **Leitura obrigatória:** consulte também [`docs/CONTEXTO-IA.md`](docs/CONTEXTO-IA.md), que é o contexto operacional central compartilhado entre as IAs e registra o estado atual dos PRs, a automação de seguidores e as regras de validação.
-
-**Leitura obrigatória para assistentes de IA:** consulte primeiro [docs/CONTEXTO-IA.md](docs/CONTEXTO-IA.md), que contém o contexto central, responsabilidades, regras de negócio, metas, arquitetura, estado dos PRs e checklist de trabalho. Este arquivo é um ponto de entrada compacto.
+> **Leitura obrigatória:** antes de qualquer tarefa, leia [`docs/CONTEXTO-IA.md`](docs/CONTEXTO-IA.md), contexto operacional central compartilhado entre as IAs, com responsabilidades, regras de negócio, metas, arquitetura, estado dos PRs, automações e checklist. Este arquivo é um ponto de entrada compacto.
 
 Este arquivo é a memória de contexto do projeto para assistentes de IA, incluindo Claude. Leia-o antes de propor ou executar mudanças relacionadas à carreira, planejamento, metas ou gestão da Diana Blum.
 
@@ -57,10 +55,12 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - O projeto possui um EPK público e um painel privado de gestão em `/gestao/`.
 - O painel usa HTML/JavaScript em `gestao/index.html`, Firebase Authentication (Google) e Firestore.
 - Módulos: Evolução, Prospecção, Agenda, Financeiro, Produção, Repertório e Metas.
-- Coleções utilizadas: `casas`, `shows`, `despesas`, `producao` e `musicas`.
+- Coleções utilizadas: `casas`, `shows`, `despesas`, `producao`, `musicas` e `metas`.
 - Preserve o histórico de 12 shows informado no contexto do projeto.
 - Dados de metas de janeiro são persistidos no documento `metas/2027-01`.
-- Regras atuais do Firestore não estão versionadas neste repositório. Não as substitua às cegas. Verifique permissões no Firebase Console e valide leitura/gravação com as contas autorizadas.
+- Firebase em uso: projeto `diana-blum-carreira`, na conta `ronancitta`. O projeto antigo `diana-blum-gestao` foi excluído.
+- Conforme configuração informada por Ronan em 14/12/2026, as regras do Firestore permitem leitura e escrita em todas as coleções, inclusive `metas/2027-01`, somente para quatro contas Google autorizadas com e-mail verificado. Não listar e-mails neste repositório público.
+- As regras atuais do Firestore não estão versionadas neste repositório. Esta tarefa é apenas documental: não alterar regras, autenticação nem código de acesso. Antes de qualquer mudança futura de permissões, confirmar no Firebase Console.
 
 ## Campanha dos 1.000 seguidores (dez/2026)
 
@@ -69,15 +69,22 @@ Follow-up significa retomar contato com uma casa ou contratante já abordado. Pr
 - O painel acompanha `instagram_seguidores` no documento `metas/2027-01`; confirmar o estado do PR #6 antes de assumir que o campo está em produção. A medição é automática semanal: o Muse grava `data/instagram-seguidores.json` e o PR #6 faz o painel ler esse arquivo, com campo manual como reserva.
 - O trabalho de empresário é responsabilidade de Ronan. Não envolver Città Boteco nem contas do boteco, que também é da esposa; a alavanca pessoal definida é `@ronancitta`.
 
-## Estado dos PRs — referência de 14/12/2026
+## Estado dos PRs — conferido no GitHub em 14/12/2026 (`gh pr list --state all`)
 
-- PR #4 mesclado na `main`: [metas de janeiro](https://github.com/adegacitta-ux/Diana-Blum/pull/4), merge commit `8cd0a6b180e61f2e513f1a1ea5f553a03322d66d`.
-- PR #5 aberto, não mesclado: [evidências de lives e Reels](https://github.com/adegacitta-ux/Diana-Blum/pull/5). Testar salvar links/datas, recarregar e abrir evidências.
-- PR #6 aberto, não mesclado: [seguidores Instagram](https://github.com/adegacitta-ux/Diana-Blum/pull/6). Testar card 886/1000, salvar valor, recarregar e confirmar regras Firestore.
-- PRs #5 e #6 partiram da mesma `main` e alteram os mesmos arquivos (`gestao/index.html` e `CLAUDE.md`). Verificar conflitos e integrar conscientemente; um não contém automaticamente as mudanças do outro.
-- PR #7 aberto: conversão do EPK (sem depoimentos fictícios, orçamento por formato no WhatsApp, links reais do Instagram).
-- PR #3 em rascunho: integração com Instagram Graph API, depende de token da Diana como secret.
-- Não mesclar PRs sem validação funcional e revisão do diff. Sempre conferir o estado atual diretamente no GitHub antes de agir.
+- PR #21 — aberto: direção estratégica da parceria profissional.
+- PR #20 — aberto: acompanhamento objetivo da parceria e evolução.
+- PR #19 — aberto: análise crítica e correção de contexto.
+- PR #18 — mesclado: prévia do site em modelo de artista; substituiu o PR #16, fechado sem merge.
+- PR #17 — mesclado: registro de prospecção de Rafa Stuart.
+- PRs #15, #14, #13 e #12 — mesclados; o PR #12 consolidou evidências das metas e leitura de `data/instagram-seguidores.json`.
+- PRs #11, #10 e #9 — mesclados.
+- PR #7 — **mesclado**: conversão do EPK, sem depoimentos fictícios, orçamento por formato no WhatsApp e links reais do Instagram.
+- PRs #6 e #5 — fechados sem merge; conteúdo de metas foi consolidado no PR #12.
+- PR #4 — mesclado: metas de janeiro.
+- PR #3 — aberto em rascunho: integração com Instagram Graph API, depende de token da Diana como secret e validação.
+- PRs #1 e #2 — mesclados.
+
+Os estados acima são o retrato da consulta de 14/12/2026. Sempre conferir novamente no GitHub antes de agir. Não mesclar PRs sem validação funcional e revisão do diff.
 
 ## Orientações para trabalhar neste repositório
 
