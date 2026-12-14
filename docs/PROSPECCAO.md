@@ -33,3 +33,15 @@ Antes de abordar, confirmar o perfil: entra casa de MPB, Pop, Jazz, Rock Acústi
 - Vibes Americana — @vibes.americana
 - Édem Americana — @edem.americana
 - ~~Agrobar Americana — @agrobar.americana~~ — mesmo perfil sertanejo, fora.
+
+## Perfil conferido em 14/12/2026
+Combinam com a Diana:
+- Spot Urbano — @spoturbano — pop rock e drinks, perfil direto.
+- Bluesteco Bar, Americana — @bluestecobar — bar com programação semanal.
+- On The Beach Espetaria — @onthebeachespetaria — comida e música ao vivo.
+- Américo Bar — @americobar — bar noturno, confirmar programação.
+- Édem Americana — @edem.americana — bar e gastronomia, confirmar programação.
+Fora pelo filtro:
+- Bella Napoles — é de Caldas Novas-GO, fora da região.
+- Cabana do Sol — restaurante no Maranhão, fora da região.
+- Vibes Americana — pista/balada alternativa, não é ambiente de voz e violão.
