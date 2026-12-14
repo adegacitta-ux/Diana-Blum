@@ -33,7 +33,7 @@ Criado em 14/12/2026 a partir da análise crítica em `docs/ANALISE-E-EVOLUCAO.m
 
 ## 6. Preço definido
 - Dono: Ronan, com Diana.
-- Ação: definir faixa de cachê por formato (voz e violão, voz e playback, casamento, corporativo), piso de negociação e condições de deslocamento.
+- Ação: cachê definido em 14/12/2026: R$ 300 por apresentação e R$ 250 na primeira apresentação em casa nova, para conhecer o trabalho. Falta só condição de deslocamento e divisão financeira.
 - Prova: tabela interna registrada no painel; exibição pública só se o Ronan decidir.
 
 ## 7. Risco técnico
