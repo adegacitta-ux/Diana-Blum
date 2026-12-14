@@ -121,6 +121,6 @@ Filtros obrigatórios antes de qualquer abordagem:
 5. Nunca abordar sem conhecer o espaço, para o dono não pensar que o contato é genérico.
 
 ## Busca ampliada na região — 14/12/2026
-- Quintalzinho Bar, Piracicaba — @quintalzinho.oficial — música ao vivo todos os dias em dezembro; passa no filtro, confirmar repertório dos dias de semana.
+- Quintalzinho Bar, Piracicaba — @quintalzinho.oficial — música ao vivo todos os dias em dezembro; passa no filtro, confirmar repertório dos dias de semana. É o mesmo registro de Rafa Stuart descrito acima; não duplicar.
 - Cambará Gastrobar, Santa Bárbara d'Oeste — @cambaragastrobar — gastrobar com evento musical; confirmar agenda regular antes de abordar.
 - Barley's Piracicaba — @barleys_piracicaba — tap house e parrilla; música citada em evento, sem agenda regular confirmada; segurar.
