@@ -6,7 +6,7 @@ Documento vivo. Registra a análise de 14/12/2026 e acompanha, semana a semana, 
 - Instagram: 886 seguidores, 4.672 seguindo, 26 posts; último post em 08/12/2026.
 - Meta: 1.000 seguidores para liberar Live; alvo de segurança 1.020 até 14/01/2027.
 - Estrutura pronta: EPK publicado, kit do contratante em PDF, prévia de site em modelo de artista (`site/`), painel de gestão, metas de janeiro, monitoramento semanal.
-- Prospecção registrada: 1 contato (Rafa Stuart, retorno negativo por agenda com músicos fixos).
+- Prospecção registrada em 14/12: 4 novos contatos (3 do bloco 10h46–10h47, incluindo Quintalzinho/Rafa Stuart em registro unificado, mais Nosso Quintal), 9 follow-ups e 0 propostas. Detalhes e exceções ao filtro de música ao vivo em `docs/PROSPECCAO.md`.
 - Diana ainda não respondeu DM/e-mail sobre plano e Reel; prazo combinado: 28/12/2026.
 
 ## Análise crítica
@@ -48,4 +48,4 @@ Toda segunda, registrar: seguidores e variação, posts novos, resposta da Diana
 
 | Semana | Seguidores | Posts novos | Diana respondeu? | Contatos | Follow-ups | Propostas | Leitura |
 |---|---|---|---|---|---|---|---|
-| 14/12/2026 | 886 | 0 | Não | 1 | 0 | 0 | Linha de base |
+| 14/12/2026 | 886 | 0 | Não | 4 | 9 | 0 | Linha de base corrigida com o registro completo de prospecção |
