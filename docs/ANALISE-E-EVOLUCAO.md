@@ -49,3 +49,14 @@ Toda segunda, registrar: seguidores e variação, posts novos, resposta da Diana
 | Semana | Seguidores | Posts novos | Diana respondeu? | Contatos | Follow-ups | Propostas | Leitura |
 |---|---|---|---|---|---|---|---|
 | 14/12/2026 | 886 | 0 | Não | 1 | 0 | 0 | Linha de base |
+| 21/12/2026 | 885 (-1) | 0 | Parcial (19/12: posta até janeiro, dúvida sobre rider) | 1 | 0 | 0 | Piorou/igual: meta da semana era 920; YouTube 25 inscritos/5 vídeos, TikTok 16 seguidores/5 vídeos, Facebook não confirmado, Spotify sem link |
+| 28/12/2026 | 886 (+1 na semana, 0 vs base) | 0 | Parcial (19/12), Reel da campanha não postado no prazo de 28/12 | 1 | 0 | 0 | Igual/piorou vs meta: meta era 950, faltam 114 para 1.000; nenhuma rede com conteúdo novo confirmado |
+
+### Leitura de redes — 28/12/2026
+- Instagram @a.diana.blum: 886 seguidores, 4.698 seguindo, 26 posts, 0 posts novos; Reel "eu preciso de 114 pessoas" não postado até a leitura da manhã do prazo.
+- YouTube @adianablum: 25 inscritos, 5 vídeos (igual a 21/12); vídeo mais recente de 27/11/2026, 47 visualizações.
+- TikTok @a.diana.blum: 16 seguidores, 140 curtidas, 20 seguindo (seguidores igual a 21/12); grade de vídeos inacessível por captcha/login, vídeo novo não confirmado.
+- Facebook: perfil oficial confirmado pelo Linktree (facebook.com/dianaribeiroblum), 137 amigos; posts novos não lidos.
+- Spotify: sem link oficial no Linktree, pendente de confirmação.
+- Prospecção (docs/PROSPECCAO.md): 1 contato, 0 follow-ups, 0 propostas — igual.
+- Pontos fracos: Diana/postagem piorou (prazo vencendo sem Reel), Instagram igual, prospecção igual, bio/Linktree igual; nada melhorou na semana além de +1 seguidor.
